@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projeto Resgate</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Projeto Resgate</h1>
+        <p class="muted">Base nova, organizada e modular</p>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="sessionBadge" class="badge">Não autenticado</span>
+        <button id="logoutBtn" class="btn btn-ghost" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Login</h2>
+
+        <div class="field">
+          <label for="username">Usuário</label>
+          <input id="username" type="text" placeholder="Digite o usuário" />
+        </div>
+
+        <div class="field">
+          <label for="password">Senha</label>
+          <input id="password" type="password" placeholder="Digite a senha" />
+        </div>
+
+        <div class="actions">
+          <button id="loginBtn" class="btn" type="button">Entrar</button>
+          <button id="meBtn" class="btn btn-secondary" type="button">Ver sessão</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Funcionários</h2>
+
+        <div class="actions">
+          <button id="listBtn" class="btn" type="button">Listar</button>
+          <button id="createBtn" class="btn btn-secondary" type="button">Criar teste</button>
+        </div>
+
+        <div class="list-wrap">
+          <ul id="funcionariosList" class="list"></ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Saída</h2>
+        <pre id="output" class="output"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
