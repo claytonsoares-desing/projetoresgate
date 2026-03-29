@@ -1,0 +1,8 @@
+node_modules/
+db/*.json
+db/*.jsonl
+.env
+logs/
+*.log
+backup-pdf/
+backup-sistema/

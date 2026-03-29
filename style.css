@@ -1,0 +1,7115 @@
+/* =====================================================================
+   PAINEL UNIFICADO — STYLE.CSS
+   Versão comentada por blocos + limpeza leve
+   ===================================================================== */
+
+/* ===================== RESET E BASE ===================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 13px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f5f5f5;
+  margin: 0;
+  color: #333;
+  display: flex;
+  /* página ocupa viewport */
+  flex-direction: column;
+  height: 100vh;
+  min-height: 0;
+  /* evita “empurrões” involuntários */
+}
+
+/* ===================== TOPBAR (filtros + busca + ações) ===================== */
+.topbar {
+  position: relative;
+  /* centraliza .topbar-center */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+
+.topbar .tab {
+  padding: 6px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+}
+
+.topbar .tab.active {
+  background: #111827;
+  color: #fff;
+  border-color: #111827;
+}
+
+.topbar-right {
+  margin-left: auto;
+}
+
+.topbar-right #search {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+/* Ícones centrais (Editar / Excluir) */
+.topbar-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.action-icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: #111827;
+  transition: color 0.2s;
+}
+
+.action-icon:hover {
+  color: #0284c7;
+}
+
+.action-icon.danger {
+  color: #dc2626;
+}
+
+.action-icon.danger:hover {
+  color: #b91c1c;
+}
+
+.action-icon.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Evita hover/cores quando disabled */
+.action-icon.disabled,
+.action-icon.disabled:hover {
+  color: #9ca3af !important;
+  /* cinza */
+  opacity: 0.45 !important;
+  cursor: default !important;
+}
+
+/* Botão “Novo Cadastro” */
+#add-member-btn {
+  background: #1f2a44;
+  border: none;
+  border-radius: 6px;
+  color: #f59e0b;
+  font-weight: 600;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+#add-member-btn:hover {
+  background: #162036;
+  color: #fff;
+}
+
+
+/* ===================== TOPBAR COUNTS (filtros com contadores) ===================== */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.topbar .tab[data-role="status"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 7px 4px 10px;
+  border-radius: 999px;
+  line-height: 1;
+  font-size: 11px;
+  flex-shrink: 0;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease;
+}
+
+.topbar .tab-label {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.topbar .tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  background: #e5e7eb;
+  color: #0f172a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+}
+
+/* cores por filtro */
+.topbar .tab[data-key="all"] .tab-count {
+  background: #475569;
+  color: #fff;
+}
+
+.topbar .tab[data-key="em"] .tab-count {
+  background: #2563eb;
+  color: #fff;
+}
+
+.topbar .tab[data-key="ft"] .tab-count {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.topbar .tab[data-key="1cia"] .tab-count {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.topbar .tab[data-key="2cia"] .tab-count {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.topbar .tab[data-key="3cia"] .tab-count {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.topbar .tab[data-key="rpt"] .tab-count {
+  background: #7c3aed;
+  color: #fff;
+}
+
+.topbar .tab[data-key="transf"] .tab-count {
+  background: #f59e0b;
+  color: #111827;
+}
+
+/* filtro ativo */
+.topbar .tab[data-role="status"].is-active .tab-count,
+.topbar .tab[data-role="status"].active .tab-count {
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+}
+
+/* microanimação quando número mudar */
+.topbar .tab-count.bump {
+  animation: atsTabCountBump 220ms ease;
+}
+
+@keyframes atsTabCountBump {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+
+/* ===================== LAYOUT PRINCIPAL (lista + detalhes) ===================== */
+.layout {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ======================================================================
+   BLOCOS DA LATERAL ESQUERDA (LISTA DE CARDS)
+   - Aqui estilizamos os “cards da lateral esquerda” (itens da lista)
+   ====================================================================== */
+
+.sidebar {
+  width: 330px;
+  border-right: 1px solid #ddd;
+  background: #fff;
+  overflow-y: auto;
+}
+
+
+.sidebar .item,
+.sidebar .member-item {
+  min-height: 90px !important;
+  /* Altura fixa que cobre nome 2 linhas + ícones (baseado no print) */
+  display: flex !important;
+  align-items: center !important;
+  /* Top-aligned: nome quebra naturalmente */
+  padding: 8px !important;
+  /* Compacto mas legível */
+}
+
+/* Avatar fixo ao lado */
+.sidebar .avatar {
+  width: 56px !important;
+  height: 56px !important;
+  flex-shrink: 0 !important;
+  margin-right: 12px !important;
+  align-self: flex-start !important;
+  /* Alinha topo com nome */
+}
+
+/* Nome quebra em 2 linhas sem cortar */
+.sidebar .member-name,
+.sidebar .item h4,
+.sidebar .item .info h4 {
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  margin: 0 0 2px 0 !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+  /* Permite quebra */
+  overflow: visible !important;
+}
+
+/* RE + ícones na linha de baixo, alinhados direita */
+.sidebar .re,
+.sidebar .posto {
+  font-size: 18px !important;
+  margin-top: auto !important;
+  /* Empurra para baixo */
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  /* Ícone colado no RE */
+}
+
+/* Secret-flag */
+.sidebar .secret-flag {
+  position: absolute !important;
+  right: 10px !important;
+  bottom: 8px !important;
+  z-index: 2;
+}
+
+
+
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  margin: 8px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.item:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.item.selected {
+  border: 2px solid #007bff;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ccc center/cover no-repeat;
+  margin-right: 10px;
+}
+
+.item .info h4 {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.item .info .posto,
+.item .info .re {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* selo confidencial nos cards da barra lateral */
+.item-row .secret-flag {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+
+  background: rgba(0, 0, 0, 0.05);
+  /* bolha bem discreta */
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  /* borda suave */
+  color: #1f2937;
+  /* ícone escuro neutro */
+
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.item-row .secret-flag i {
+  line-height: 1;
+  font-size: 12px;
+}
+
+
+
+
+
+
+.item-icons-pack{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+
+/* quando o card está selecionado (.member-item.selected)
+   o fundo é escuro → precisamos inverter o selo pra ficar visível */
+.member-item.selected .item-row .secret-flag {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* realce para o selecionado na lista */
+.sidebar .item.selected {
+  background: #091022;
+  border-color: #091022;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sidebar .item.selected h4 {
+  color: #fff;
+}
+
+.sidebar .item.selected .posto,
+.sidebar .item.selected .re {
+  color: #f59e0b;
+}
+
+.sidebar .item:hover {
+  outline: 2px solid rgba(31, 42, 68, 0.15);
+  outline-offset: 0;
+}
+
+/* Nome de guerra em negrito nos cards laterais */
+.member-item .member-name {
+  font-weight: 400;
+  /* nome todo normal */
+}
+
+.member-item .member-name strong {
+  font-weight: 700;
+  /* só o trecho dentro de <strong> em negrito */
+}
+
+
+/* ===================== PÍLULA TRANSFERIDO/RPT — SIDEBAR ===================== */
+.sidebar .member-item,
+.sidebar .item{
+  position:relative !important;
+}
+
+.sidebar .member-transfer-pill{
+  position:absolute;
+  right:10px;
+  top:63%;
+  transform:translateY(-50%);
+  z-index:6;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  min-width:78px;
+  max-width:118px;
+  min-height:24px;
+  padding:0 10px;
+
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.14);
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+
+  font-size:12px;
+  font-weight:700;
+  line-height:1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+
+  color:#111827 !important;
+  background:#fcd34d;
+}
+
+/* Reserva */
+.sidebar .member-transfer-pill.is-reserva{
+  background:#d1d5db !important;
+  color:#111827 !important;
+}
+
+/* LTS */
+.sidebar .member-transfer-pill.is-lts{
+  background:#86efac !important;
+  color:#111827 !important;
+}
+
+/* LSV */
+.sidebar .member-transfer-pill.is-lsv{
+  background:#93c5fd !important;
+  color:#111827 !important;
+}
+
+/* destino / batalhão */
+.sidebar .member-transfer-pill.is-destino{
+  background:#fcd34d !important;
+  color:#111827 !important;
+}
+
+/* mantém boa leitura no card selecionado */
+.sidebar .member-item.selected .member-transfer-pill,
+.sidebar .item.selected .member-transfer-pill{
+  border-color:rgba(255,255,255,.16);
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+
+
+
+
+/* Scrollbar suave (webkit) */
+@media (pointer: fine) {
+  .sidebar::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .sidebar::-webkit-scrollbar-track {
+    background: #f3f4f6;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+    border: 2px solid #f3f4f6;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* ===================== COLUNA DIREITA (DETALHES/CONTEÚDO) ===================== */
+.details {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  /* esquerda: Profile | direita: cards */
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+@media (max-width: 1024px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ======================================================================
+   BLOCO “PROFILE” (retângulo com foto e informações pessoais)
+   ====================================================================== */
+.profile-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: visible;
+  min-height: 560px;
+  height: auto;
+  flex: 1 1 auto;
+  /* sem scroll interno */
+}
+
+.avatar-big {
+  width: 140px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: block;
+  background: #ccc center/cover no-repeat;
+}
+
+/* cabeçalho (RE / Nome / Posto) */
+.profile-card .re {
+  font-size: 16px !important;
+  font-weight: 700;
+  color: #6b7280;
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.profile-card .name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0;
+  text-align: center;
+}
+
+.profile-card .posto {
+  font-size: 1rem;
+  color: #444;
+  margin: 4px 0 16px;
+  text-align: center;
+}
+
+/* tipografia dos campos do perfil */
+.profile-card .label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #111;
+  line-height: 1.2;
+  margin: 0 0 2px;
+}
+
+.profile-card .value {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: #333;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.profile-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 12px;
+  padding-top: 4px;
+}
+
+.pf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.pf-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-col--full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .pf-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ======================================================================
+   “CARDS DA COLUNA DIREITA” (Material Bélico, IR, Documentos, Veículos, PJMD)
+   ====================================================================== */
+
+/* --- base comum de qualquer card --- */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: relative;
+  min-height: 0;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.card-sep {
+  border-top: 1px solid #eaeaea;
+  margin: 8px 0 0;
+}
+
+/* título com ícone (usado em Documentos) */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.card-header i {
+  font-size: 16px;
+  color: #111;
+}
+
+.card-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111;
+  margin: 0;
+}
+
+/* --- grade que posiciona os cards (MB, IR, Docs, Veículos, PJMD) --- */
+.cards-grid {
+  display: grid !important;
+  grid-template-columns: 1.2fr 0.75fr 0.55fr !important;
+  /* MB+IR+Docs+Veículos ganham largura | PJMD perde largura */
+  grid-template-rows: auto minmax(0, 0.8fr) minmax(0, 1.6fr) !important;
+  grid-auto-rows: initial !important;
+  gap: 12px;
+  height: 100% !important;
+  align-content: stretch !important;
+}
+
+/* ======================================================================
+   CARD “MATERIAL BÉLICO” (id="card-mb")
+   - Posição: coluna 1, linha 1
+   ====================================================================== */
+.mb {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+
+/* linhas internas padrão (ícone + label/valor + ações) */
+.row-line {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid #f1f1f1;
+}
+
+.row-line:first-of-type {
+  border-top: 0;
+}
+
+.row-line i {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.row-head {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #111;
+  line-height: 1.2;
+}
+
+.row-sub {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: #333;
+  line-height: 1.2;
+}
+
+/* ======================================================================
+   CARD “IMPOSTO DE RENDA” (id="card-ir")
+   - Posição: coluna 2, linha 1
+   ====================================================================== */
+.ir {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+}
+
+.ir .ir-actions {
+  margin-top: 8px;
+}
+
+/* IR: pílulas de anos anteriores + tooltip */
+.year-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.year-pill {
+  position: relative;
+  border: 1px solid #d6d6d6;
+  background: #f9fafb;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  cursor: default;
+}
+
+.year-pill .pill-tooltip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 8px);
+  white-space: nowrap;
+  background: #111827;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  display: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.year-pill:hover .pill-tooltip {
+  display: block;
+}
+
+.year-pill .pill-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #111827;
+}
+
+/* ======================================================================
+   CARD “DOCUMENTOS” (id="card-documentos")
+   - Posição: ocupa 2 colunas (1→2) na linha 2
+   ====================================================================== */
+.card-documentos {
+  grid-column: 1 / span 2 !important;
+  grid-row: 2 !important;
+}
+
+.card-documentos .doc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.card-documentos .field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  line-height: 1.2;
+  color: #111;
+}
+
+.card-documentos .field span {
+  display: block;
+  line-height: 1.4;
+  color: #111;
+  word-break: break-word;
+}
+
+@media (max-width: 1024px) {
+  .card-documentos .doc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .card-documentos .doc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Alinhar o valor da Validade CNH com o texto do label (não com o ícone) */
+#card-documentos #doc-cnh-validade {
+  display: block;
+  /* já é block, mas garantimos */
+  margin-left: 22px;
+  /* ~ ícone (18px) + gap (6px) */
+}
+
+/* ======================================================================
+   CARD “VEÍCULOS” (id="card-veiculos")
+   - Posição: ocupa 2 colunas (1→2) na linha 3
+   ====================================================================== */
+.card.veics {
+  grid-column: 1 / span 2 !important;
+  grid-row: 3 !important;
+}
+
+.card.veics .row-line {
+  display: block;
+  padding: 0;
+  margin: 0;
+  border-top: 0;
+}
+
+.card.veics .veic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 0.9fr 0.7fr 0.9fr 1fr auto;
+  gap: 4px 16px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.card.veics .veic-grid .field {
+  min-width: 0;
+}
+
+.card.veics .veic-grid .field .muted {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 700;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+
+.card.veics .veic-grid .field > div:last-child {
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+  .card.veics .veic-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .card.veics .veic-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ======================================================================
+   CARD “JUSTIÇA E DISCIPLINA / OBSERVAÇÕES” (id="card-pjmd")
+   - Posição: coluna 3, ocupando linhas 1→3 (altura cheia)
+   ====================================================================== */
+.pjmd {
+  grid-column: 3 !important;
+  grid-row: 1 / 4 !important;
+  align-self: stretch !important;
+}
+
+#card-pjmd {
+  height: 100% !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* marca d’água decorativa */
+.card--watermark .wm-icon {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  font-size: 110px;
+  color: #000;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* ======================================================================
+   RESPONSIVO DOS CARDS DA DIREITA (quando empilha)
+   ====================================================================== */
+@media (max-width: 1200px) {
+  .cards-grid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: initial !important;
+    grid-auto-rows: initial !important;
+    height: auto !important;
+  }
+
+  .mb,
+  .ir,
+  .card-documentos,
+  .veics,
+  .pjmd {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  #card-pjmd {
+    height: auto !important;
+    position: relative;
+    overflow: hidden;
+  }
+}
+
+/* ======================================================================
+   BOTÕES E ITENS COMUNS
+   ====================================================================== */
+.btn-ghost {
+  appearance: none;
+  border: 1px solid #d6d6d6;
+  background: #f7f7f7;
+  color: #333;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: #efefef;
+}
+
+.empty {
+  color: #6b7280;
+  font-size: 13px;
+  padding: 16px;
+}
+
+/* Inputs com erro */
+.input-error {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+.hint {
+  display: block;
+  font-size: 12px;
+  color: #dc2626;
+  margin-top: 4px;
+}
+
+/* ======================================================================
+   MODAL (overlay, conteúdo e formulário)
+   ====================================================================== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal .modal-content {
+  background: #fff;
+  width: 860px;
+  max-width: 96vw;
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 24px 48px rgba(2, 8, 23, 0.25);
+  position: relative;
+  z-index: 10000;
+}
+
+.modal .modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 22px;
+  color: #64748b;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  line-height: 1;
+}
+
+.modal .modal-close:hover {
+  color: #0ea5e9;
+}
+
+.modal .modal-title {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.top-row-fields {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.photo-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px dashed #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.profile-pic-preview {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #e5e7eb center/cover no-repeat;
+  margin-bottom: 12px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.input-file {
+  display: none;
+}
+
+.btn.btn-small.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  background: #0ea5e9;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.btn.btn-small.btn-primary:hover {
+  background: #0284c7;
+}
+
+.all-fields {
+  display: block;
+}
+
+.field-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.field-group .field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.field select,
+.field input[type="text"],
+.field input[type="date"],
+.field input[type="month"],
+.input {
+  height: 40px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #111827;
+  background: #fff;
+  outline: none;
+  width: 100%;
+}
+
+/* ===========================
+   PESQUISAS — Detalhes do alvo
+   (mantém visual igual aos inputs)
+   =========================== */
+#pesqTargetSummary {
+  height: 40px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #111827;
+  background: #fff;
+  outline: none;
+  width: 100%;
+
+  /* se for <div> em vez de input, fica com cara de campo */
+  display: flex;
+  align-items: center;
+
+  /* evita quebrar e ficar “torto” */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* tema escuro: força igual aos outros campos dark */
+html.theme-dark #pesqTargetSummary {
+  background: #0f172a !important;
+  color: #e5e7eb !important;
+  border-color: rgba(255, 255, 255, .15) !important;
+}
+
+.field select:focus,
+.field input[type="text"]:focus,
+.field input[type="date"]:focus,
+.field input[type="month"]:focus,
+.input:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.btn.btn-form {
+  width: 100%;
+  height: 44px;
+  background: #111827;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.1);
+}
+
+.btn.btn-form:hover {
+  background: #0f172a;
+}
+
+@media (max-width: 980px) {
+  .modal .modal-content {
+    width: 720px;
+  }
+}
+
+@media (max-width: 820px) {
+  .top-row-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-field {
+    order: -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .field-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Abas do modal — estilo de navegação, bem diferente dos inputs */
+.modal-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #f8fafc;
+  /* fundo claro que você tinha gostado */
+  border: 1px solid #e2e8f0;
+}
+
+/* Botões de aba tipo "pill", menores */
+.tab-btn {
+  padding: 4px 12px;
+  /* mais baixinho */
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.2;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.05s ease;
+}
+
+.tab-btn:hover {
+  background: #e2f3fb;
+  color: #0f172a;
+  transform: translateY(-1px);
+}
+
+/* Aba ativa bem marcada */
+.tab-btn.active {
+  background: #0ea5e9;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+}
+
+/* Linha separando abas do conteúdo */
+.tabs-body {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 8px;
+}
+
+/* ESTILOS DO INDICADOR DE PROGRESSO */
+.tabs-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.tabs-progress-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.tabs-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #0ea5e9;
+  transition: width 0.2s ease;
+}
+
+.tabs-progress-label {
+  font-size: 11px;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+/* Painéis com fade ao trocar de aba */
+.tab-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.tab-panel.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: tabFade 0.18s ease-out;
+}
+
+@keyframes tabFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fim Abas do modal */
+
+/* ======================================================================
+     Listas “pílulas” unificadas (Veículos / Redes / Armas / PJMD / IR)
+   ====================================================================== */
+.veic-list,
+.social-list,
+.arma-list,
+.pjmd-list,
+.ir-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.veic-list li,
+.social-list li,
+.arma-list li,
+.pjmd-list li,
+.ir-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease,
+    transform 0.05s ease;
+}
+
+.veic-list li:hover,
+.social-list li:hover,
+.arma-list li:hover,
+.pjmd-list li:hover,
+.ir-list li:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Ações (ícones) alinhadas à direita dentro do <li> */
+.list-actions {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 6px;
+}
+
+/* Botão pequeno padrão nas áreas dinâmicas */
+.veic-actions .btn.btn-small,
+#btnAddSocial.btn.btn-small,
+.ir-actions .btn.btn-small,
+.arma-actions .btn.btn-small {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+/* Espaço entre campos e a lista dentro do modal */
+.modal .field-group+.arma-list,
+.modal .field-group+.pjmd-list,
+.modal .field-group+.ir-list {
+  margin-top: 6px;
+}
+
+/* botõezinhos ✏️ / ✖️ */
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: #fff;
+  color: #334155;
+  transition: background 0.15s ease, border-color 0.15s ease,
+    transform 0.05s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.icon-btn:hover {
+  transform: scale(1.05);
+}
+
+.icon-btn.action-edit {
+  border-color: #cbd5e1;
+}
+
+.icon-btn.action-edit:hover {
+  background: #e5e7eb;
+}
+
+.icon-btn.action-del {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.icon-btn.action-del:hover {
+  background: #fee2e2;
+}
+
+.icon-btn i {
+  font-size: 12px;
+  line-height: 1;
+}
+
+
+/* ===== progresso visual do backup PDF ===== */
+.backup-pdf-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+}
+
+.backup-pdf-wrap > .icon-btn {
+  display: inline-flex !important;
+}
+
+.backup-pdf-progress {
+  width: 60px;
+  height: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.65);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 1px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-2px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.backup-pdf-progress.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.backup-pdf-progress-bar {
+  width: 8%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e5e7eb 0%, #93c5fd 45%, #2563eb 100%);
+  transition: width .28s ease;
+}
+
+.icon-btn.is-busy i {
+  animation: ats-spin 1s linear infinite;
+}
+
+@keyframes ats-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+.tab-section-title {
+  margin: 10px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.modal .field-group+.veic-list,
+.modal .field-group+.social-list {
+  margin-top: 6px;
+}
+
+/* ===================== Detalhes > Veículos (uma linha) ===================== */
+/* Escopo só no painel de detalhes para não mexer no modal */
+.details .card.veics .veic-row .veic-grid {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 1fr 1fr 2fr;
+  /* Marca, Modelo, Cor, Ano, Placa, Licenciamento */
+  gap: 6px 12px;
+  /* espaçamento vertical/horizontal */
+  align-items: center;
+}
+
+/* Deixa labels compactos e consistentes */
+.details .card.veics .veic-row .veic-grid .field label {
+  display: block;
+  font-size: 12px;
+  line-height: 1.1;
+  opacity: 0.75;
+  margin-bottom: 2px;
+}
+
+/* Valor alinha no centro da célula */
+.details .card.veics .veic-row .veic-grid .field span {
+  display: block;
+  line-height: 1.2;
+}
+
+/* ===== Justiça e Disciplina — correções de layout e cores ===== */
+#card-pjmd .card-title {
+  margin-bottom: 4px;
+}
+
+#card-pjmd .card-sep {
+  margin-top: 4px;
+}
+
+/* Linha do ícone: mantém o ícone na 1ª linha sozinho */
+.card.pjmd .row-line {
+  align-items: flex-start;
+}
+
+/* Remove a “largura fantasma” do ícone placeholder na linha seguinte */
+.card.pjmd .row-line .pjmd-icon-placeholder {
+  display: none;
+  /* agora o grid começa colado à esquerda */
+}
+
+/* Ícones no mesmo tom dos outros cards */
+.card.pjmd .row-line i {
+  color: #475569;
+  /* slate-600 */
+  opacity: 1;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ---------- Grade com 4 colunas (Procedimento | Nº | Punição | Data) ---------- */
+.pjmd-grid-4 {
+  display: grid;
+  grid-template-columns: 2.2fr 1.4fr 1.6fr 120px;
+  /* mais espaço p/ Procedimento */
+  column-gap: 16px;
+  row-gap: 6px;
+  width: 100%;
+}
+
+/* Zera heranças globais de .field para NÃO sobrepor conteúdo */
+.pjmd-grid-4 .field {
+  display: block;
+  /* empilha label e valor */
+  min-width: 0;
+  /* deixa encolher sem quebrar o grid */
+}
+
+.pjmd-grid-4 .field label {
+  display: block;
+  font-weight: 600;
+  /* mesma ênfase dos outros cards */
+  color: #111827;
+  /* texto forte (similar aos demais) */
+  margin-bottom: 2px;
+}
+
+.pjmd-grid-4 .field span {
+  display: block;
+  color: #374151;
+  /* cor do valor, igual aos demais */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* se o texto for grande, corta com "..." */
+}
+
+/* ---------- Resumo (linha de baixo, largura total) ---------- */
+.pjmd-resumo {
+  width: 100%;
+}
+
+.pjmd-resumo .row-head {
+  font-weight: 600;
+  color: #111827;
+}
+
+.pjmd-resumo .row-sub {
+  color: #374151;
+  white-space: pre-wrap;
+  /* permite múltiplas linhas */
+}
+
+/* Responsivo: em telas estreitas, quebra em 2 colunas limpas */
+@media (max-width: 900px) {
+  .pjmd-grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===== Justiça e Disciplina (detalhes) ===== */
+
+/* Ícones no mesmo tom dos outros cards */
+.card.pjmd .row-line i {
+  color: #475569;
+  /* slate-600 */
+  opacity: 1;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Linha só do ícone, separada das demais */
+.card.pjmd .icon-row {
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+/* Grade: Procedimento | Nº | Punição | Data */
+.pjmd-grid-4 {
+  display: grid;
+  grid-template-columns: 2.1fr 1.4fr 1.6fr 120px;
+  /* mais espaço para Procedimento */
+  column-gap: 16px;
+  row-gap: 6px;
+  padding: 6px 0 10px 44px;
+  /* 44px ≈ largura do ícone + espaçamento dos outros rows */
+  border-bottom: 0;
+  /* mesma divisão dos cards */
+}
+
+/* Evita heranças que causavam sobreposição */
+.pjmd-grid-4 .field {
+  display: block;
+  min-width: 0;
+}
+
+.pjmd-grid-4 .field label {
+  display: block;
+  font-weight: 600;
+  /* igual aos outros headers */
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.pjmd-grid-4 .field span {
+  display: block;
+  color: #374151;
+  /* cor dos valores */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Resumo ocupa a linha toda e usa o mesmo estilo dos outros rows */
+.card.pjmd .pjmd-resumo .row-head {
+  font-weight: 600;
+  color: #111827;
+}
+
+.card.pjmd .pjmd-resumo .row-sub {
+  color: #374151;
+  white-space: pre-wrap;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .pjmd-grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* PJMD: forçar cabeçalho em cima e valor embaixo dentro do grid */
+#card-pjmd .pjmd-grid .row-head,
+#card-pjmd .pjmd-grid .row-sub {
+  display: block;
+}
+
+/* Evita sobreposição quando o conteúdo for longo */
+#card-pjmd .pjmd-grid .field {
+  min-width: 0;
+}
+
+/* PJMD: grid com 4 colunas (procedimento, nº, punição, data) */
+#card-pjmd .pjmd-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 16px 12px;
+  align-items: start;
+}
+
+/* Força o padrão “cabeçalho em cima / valor embaixo”, como nos outros cards */
+#card-pjmd .pjmd-grid .row-head,
+#card-pjmd .pjmd-grid .row-sub {
+  display: block;
+}
+
+/* Evita qualquer compressão estranha dentro das colunas */
+#card-pjmd .pjmd-grid .field {
+  min-width: 0;
+}
+
+/* Tira o excesso de altura entre as linhas do PJMD */
+#card-pjmd .row-line.row-tight {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* Ícones do PJMD com a mesma cor dos demais */
+#card-pjmd .row-line i {
+  color: #475569;
+
+}
+
+/* mesmo tom usado nos outros ícones */
+
+/* Linha sem coluna de ícone: gruda conteúdo na borda esquerda */
+.card .row-line.no-icon {
+  display: grid;
+  /* mantém o mesmo layout da .row-line */
+  grid-template-columns: 1fr;
+  /* remove a coluna reservada ao ícone */
+}
+
+/* Linha do PJMD só com ícone — menos altura */
+.card .row-line.icon-only {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* Se não tiver ainda: dá uma “apertadinha” nas linhas marcadas como row-tight */
+.card .row-line.row-tight {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* Garante que quem tiver .span2 continue pegando as 2 colunas */
+.cards-grid .span2 {
+  grid-column: 1 / -1;
+}
+
+/* =============================== */
+/* TIPOGRAFIA PADRÃO (igual a Documentos) */
+/* Aplica a: Material Bélico, IR, Veículos, PJMD e campos do perfil (exceto nome/posto/RE) */
+/* =============================== */
+
+/* 1) Defina aqui o "padrão Documentos".
+   Se já tiver estilos diferentes em .card-documentos, estes valores abaixo
+   devem refletir o que você vê em "Validade CNH" (label e valor). */
+.card.card-documentos .field label,
+.details .cards-grid .card.mb .row-head,
+.details .cards-grid .card.ir .row-head,
+.details .cards-grid .card.veics .veic-grid .field label,
+.details .cards-grid .card.pjmd .pjmd-grid .field .row-head,
+.details .cards-grid .card.pjmd .row-tight .row-head,
+/* rótulo "Resumo" */
+.profile-card .profile-fields .label {
+  font-size: 12px;
+  /* mesmo “tamanho de label” do Documentos */
+  line-height: 1.2;
+  color: #6b7280;
+  /* mesmo cinza do Documentos */
+  font-weight: 600;
+  /* geralmente semi-bold nos rótulos */
+}
+
+/* 2) Valores (texto abaixo do label) iguais ao Documentos */
+.card.card-documentos .field span,
+.details .cards-grid .card.mb .row-sub,
+.details .cards-grid .card.ir .row-sub,
+.details .cards-grid .card.veics .veic-grid .field span,
+.details .cards-grid .card.pjmd .pjmd-grid .field .row-sub,
+.details .cards-grid .card.pjmd .row-tight .row-sub,
+/* conteúdo do "Resumo" */
+.profile-card .profile-fields .value {
+  font-size: 14px;
+  /* mesmo “tamanho de valor” do Documentos */
+  line-height: 1.35;
+  color: #111827;
+  /* mesmo preto/cinza-escuro do Documentos */
+  font-weight: 500;
+  /* meio termo para legibilidade */
+}
+
+/* 3 colunas no modal, mantendo seus espaçamentos padrão */
+#register-form .grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* === Listas tipo "pill" usadas no modal (armas, veículos, IR, PJMD) === */
+.arma-list,
+.veic-list,
+.ir-list,
+.pjmd-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding-left: 0;
+}
+
+.arma-list li,
+.veic-list li,
+.ir-list li,
+.pjmd-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+/* Ações (editar/excluir) – mantêm o mesmo alinhamento/spacing do estilo já usado */
+.arma-list li .list-actions,
+.veic-list li .list-actions,
+.ir-list li .list-actions,
+.pjmd-list li .list-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arma-list li:hover,
+.veic-list li:hover,
+.ir-list li:hover,
+.pjmd-list li:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+/* O texto da esquerda ocupa todo o espaço disponível */
+.arma-resume,
+.veic-resume,
+.ir-resume,
+.pjmd-resume,
+.social-url {
+  flex: 1;
+}
+
+/* ================== ICON BUTTONS (global) ================== */
+.list-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  /* slate-300 */
+  background: #f1f5f9;
+  /* slate-100 */
+  color: #475569;
+  /* slate-600 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    transform 0.05s ease;
+}
+
+.icon-btn:hover {
+  background: #e2e8f0;
+  /* slate-200 */
+  border-color: #94a3b8;
+  /* slate-400 */
+}
+
+.icon-btn.danger {
+  background: #fef2f2;
+  /* red-50 */
+  border-color: #fecaca;
+  /* red-200 */
+  color: #dc2626;
+  /* red-600 */
+}
+
+/* garante que as listas tipo "pill" compartilhem o mesmo layout */
+.veic-list,
+.social-list,
+.arma-list,
+.pjmd-list,
+.ir-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.veic-list li,
+.social-list li,
+.arma-list li,
+.pjmd-list li,
+.ir-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+
+.veic-list li:hover,
+.social-list li:hover,
+.arma-list li:hover,
+.pjmd-list li:hover,
+.ir-list li:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* === Aba 2: Pessoal / Família & Endereço — compacto, sem scroll === */
+#tab-pessoal-end .field-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* 3 colunas */
+  gap: 10px 16px;
+  /* pouco espaço */
+  margin: 6px 0;
+  /* reduz a margem entre grupos */
+}
+
+#tab-pessoal-end .field {
+  margin: 0;
+}
+
+#tab-pessoal-end .field label {
+  margin-bottom: 4px;
+}
+
+#tab-pessoal-end .field .input,
+#tab-pessoal-end input,
+#tab-pessoal-end select {
+  height: 40px;
+}
+
+/* responsivo: 2 colunas médio, 1 coluna no mobile */
+@media (max-width: 980px) {
+  #tab-pessoal-end .field-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  #tab-pessoal-end .field-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* garante que nada “prenda” a altura dentro dessa aba */
+#tab-pessoal-end {
+  overflow: visible;
+}
+
+/* Aumenta levemente a altura útil do modal em desktop */
+@media (min-width: 821px) {
+  .modal .modal-content {
+    max-height: 92vh !important;
+  }
+}
+
+/* ===== Informações confidenciais (UI) ===== */
+.modal .modal-content.small {
+  max-width: 420px;
+}
+
+#info-modal .wm-cpf {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  opacity: 0.05;
+  user-select: none;
+  pointer-events: none;
+  transform: rotate(-18deg);
+}
+
+.profile-card {
+  position: relative;
+}
+
+/* garante posicionamento do selo */
+.profile-card .secret-flag {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #475569;
+  /* slate-600 */
+  background: #f1f5f9;
+  /* slate-100 */
+  border: 1px solid #e2e8f0;
+  /* slate-200 */
+  opacity: 0.9;
+}
+
+.profile-card .secret-flag i {
+  font-size: 12px;
+}
+
+/* Overrides: ações do CARD de perfil sempre ativas após seleção */
+.details .profile-actions .btn,
+.details .profile-actions .icon-btn {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+/* Se seu HTML não usa .profile-actions, aplica direto no container */
+.details>.btn,
+.details>.icon-btn {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+/* ===== Selo “Informações” no rodapé do card (ícone-only) ===== */
+.profile-card {
+  position: relative;
+}
+
+/* Fallback: fixa no canto inferior direito do card */
+.profile-card .secret-flag {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #f1f5f9;
+  /* slate-100 */
+  border: 1px solid #e2e8f0;
+  /* slate-200 */
+  color: #475569;
+  /* slate-600 */
+  pointer-events: none;
+  /* apenas indicador visual */
+}
+
+/* Se existir um rodapé (ex.: .profile-actions) o selo vai dentro dele */
+.profile-card .secret-flag.in-footer {
+  position: static;
+  /* deixa o layout do rodapé controlar */
+  margin-left: auto;
+  /* empurra para a direita em containers flex */
+  width: 24px;
+  height: 24px;
+}
+
+/* Acessibilidade: texto escondido */
+.profile-card .secret-flag .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 1, 1);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Garante que o rodapé do card alinhe itens e permita o selo à direita */
+.profile-card .profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== Selo confidencial fixo no canto inferior-direito do card ===== */
+.details .profile-card {
+  position: relative;
+}
+
+.details .profile-card .secret-flag {
+  position: absolute !important;
+  right: 10px;
+  bottom: 10px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #f1f5f9;
+  /* slate-100 */
+  border: 1px solid #e2e8f0;
+  /* slate-200 */
+  color: #475569;
+  /* slate-600 */
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* remove qualquer variante anterior "in-footer" */
+.details .profile-card .secret-flag.in-footer {
+  position: absolute !important;
+}
+
+/* acessibilidade (texto escondido) */
+.details .profile-card .secret-flag .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 1, 1);
+  white-space: nowrap;
+}
+
+#info-hub-modal #infoHubList .emp-row {
+  cursor: pointer;
+}
+
+#info-hub-modal #infoHubList .emp-row:hover {
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06);
+  border-radius: 10px;
+}
+
+/* Botão ativo da topbar (compatível com .tab e .chip) */
+.topbar .tab.is-active,
+.topbar .tab.active,
+.topbar .chip.is-active,
+.topbar .chip.active {
+  background: #2563eb;
+  /* azul */
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.topbar .tab.is-active:hover,
+.topbar .tab.active:hover,
+.topbar .chip.is-active:hover,
+.topbar .chip.active:hover {
+  filter: brightness(0.97);
+}
+
+/* HUB: remove qualquer marcador/traço automático nos itens */
+#info-hub-modal #infoHubList {
+  list-style: none;
+  padding-left: 0;
+}
+
+#info-hub-modal #infoHubList .mini-item::before,
+#info-hub-modal #infoHubList .emp-row::before {
+  content: none !important;
+}
+
+.topbar-right #search {
+  width: clamp(220px, 32vw, 420px);
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+
+/* ====== Tamanhos dos modais de Informações ====== */
+
+/* Editor (texto livre): ~A4 e aproveita altura da tela */
+#info-modal .modal-content {
+  max-width: 980px !important;
+  /* ~A4 em px, override de inline antigo */
+  width: min(980px, 96vw) !important;
+  max-height: 88vh;
+  overflow: auto;
+  /* rola só se realmente precisar */
+}
+
+#info-modal #infoText {
+  min-height: 60vh;
+  /* área boa para digitar sem scroll do modal */
+  resize: vertical;
+  /* pode aumentar se quiser */
+}
+
+/* HUB (lista com filtros): um pouco mais largo */
+#info-hub-modal .modal-content {
+  max-width: 1100px !important;
+  /* sobrescreve o inline 960px do patch */
+  width: min(1100px, 98vw) !important;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+/* Auth (CPF): permanece compacto */
+#info-auth-modal .modal-content.small {
+  max-width: 420px;
+  /* já existe no seu CSS e fica pequeno mesmo */
+}
+
+#info-modal .modal-content {
+  width: min(980px, 96vw);
+  max-width: 980px;
+  max-height: 90vh;
+}
+
+#info-modal #infoText {
+  min-height: 60vh;
+  resize: vertical;
+}
+
+#info-hub-modal .modal-content {
+  width: min(1100px, 98vw);
+  max-width: 1100px;
+  max-height: 90vh;
+}
+
+/* ===== Tema dark moderno — só para o modal de Informações (#info-modal) ===== */
+
+/* Painel */
+#info-modal .modal-content {
+  /* dimensões já estão OK pelo seu JS — mantém */
+  background: radial-gradient(140% 120% at 10% -10%,
+      #0f172a 0%,
+      #0b1220 42%,
+      #0a0f1a 100%);
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 22px 60px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(4px);
+}
+
+/* Título + botão fechar */
+#info-modal .modal-title {
+  color: #f3f4f6;
+  letter-spacing: 0.2px;
+}
+
+#info-modal .modal-close {
+  color: #9ca3af;
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  width: 34px;
+  height: 34px;
+  line-height: 32px;
+  border-radius: 10px;
+}
+
+#info-modal .modal-close:hover {
+  color: #fff;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Área de texto (anotações) */
+#info-modal #infoText {
+  background: #0b1220;
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  padding: 14px 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#info-modal #infoText::placeholder {
+  color: #94a3b8;
+  opacity: 0.8;
+}
+
+#info-modal #infoText:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Rodapé: botões editar/excluir/salvar */
+#info-modal .icon-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  transition: background 0.15s, border-color 0.15s, transform 0.08s;
+}
+
+#info-modal .icon-btn:hover {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+#info-modal .icon-btn:active {
+  transform: scale(0.98);
+}
+
+#info-modal .icon-btn.danger {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+#info-modal .icon-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+#info-modal .btn.btn-primary,
+#info-modal .btn.primary {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  color: #fff;
+  border: 1px solid #1e40af;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+}
+
+#info-modal .btn.btn-primary:hover,
+#info-modal .btn.primary:hover {
+  filter: brightness(1.03);
+}
+
+/* Badge/água (CPF) — mantém discreto no fundo */
+#info-modal #wmCpf {
+  color: rgba(255, 255, 255, 0.06);
+}
+
+/* Separadores, labels e microdetalhes */
+#info-modal hr,
+#info-modal .divider {
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+#info-modal label {
+  color: #cbd5e1;
+}
+
+/* Scrollbar só dentro do modal (webkit) */
+#info-modal .modal-content::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+#info-modal .modal-content::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+#info-modal .modal-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* ============ SURIA THEME – tokens ============ */
+:root {
+  --suria-bg-1: #0f172a;
+  --suria-bg-2: #0b1220;
+  --suria-bg-3: #0a0f1a;
+  --suria-text: #e5e7eb;
+  --suria-text-muted: #94a3b8;
+  --suria-stroke: rgba(148, 163, 184, 0.18);
+  --suria-glow: rgba(2, 6, 23, 0.55);
+  --suria-accent: #60a5fa;
+  --suria-accent-strong: #2563eb;
+}
+
+/* ===== Editor (Informações) ===== */
+#info-modal .modal-content.suria {
+  background: radial-gradient(140% 120% at 10% -10%,
+      var(--suria-bg-1) 0%,
+      var(--suria-bg-2) 42%,
+      var(--suria-bg-3) 100%) !important;
+  color: var(--suria-text) !important;
+  border: 1px solid var(--suria-stroke) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 22px 60px var(--suria-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+#info-modal .modal-title {
+  color: #f3f4f6;
+  letter-spacing: 0.2px;
+}
+
+#info-modal .modal-content.suria .modal-close {
+  color: #9ca3af;
+  background: transparent;
+  border: 1px solid var(--suria-stroke);
+  width: 34px;
+  height: 34px;
+  line-height: 32px;
+  border-radius: 10px;
+}
+
+#info-modal .modal-content.suria .modal-close:hover {
+  color: #fff;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+#info-modal .modal-content.suria #infoText {
+  background: var(--suria-bg-2) !important;
+  color: var(--suria-text) !important;
+  border: 1px solid var(--suria-stroke) !important;
+  border-radius: 12px !important;
+  padding: 14px 12px !important;
+  outline: none !important;
+}
+
+#info-modal .modal-content.suria #infoText::placeholder {
+  color: var(--suria-text-muted);
+}
+
+#info-modal .modal-content.suria .icon-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--suria-text);
+  border: 1px solid var(--suria-stroke);
+  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+}
+
+#info-modal .modal-content.suria .icon-btn:hover {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+#info-modal .modal-content.suria .icon-btn.danger {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+#info-modal .modal-content.suria .btn.btn-primary,
+#info-modal .modal-content.suria .btn.primary {
+  background: linear-gradient(180deg,
+      var(--suria-accent-strong) 0%,
+      #1d4ed8 100%);
+  color: #fff;
+  border: 1px solid #1e40af;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+}
+
+/* ===== HUB (lista) ===== */
+#info-hub-modal .modal-content.suria {
+  background: radial-gradient(140% 120% at 8% -12%,
+      var(--suria-bg-1) 0%,
+      var(--suria-bg-2) 48%,
+      var(--suria-bg-3) 100%) !important;
+  color: var(--suria-text) !important;
+  border: 1px solid var(--suria-stroke) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 22px 60px var(--suria-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+#info-hub-modal .modal-content.suria .chip.is-active,
+#info-hub-modal .modal-content.suria .chip.active {
+  background: rgba(37, 99, 235, 0.18);
+  color: #eaf2ff;
+  border: 1px solid rgba(37, 99, 235, 0.45);
+}
+
+#info-hub-modal .modal-content.suria .mini-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--suria-stroke);
+  border-radius: 12px;
+}
+
+#info-hub-modal .modal-content.suria .mini-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.field-group.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field-group.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.profile-card .label {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #6b7280;
+  margin: 0 0 2px;
+}
+
+.profile-card .value {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
+  color: #111827;
+}
+
+/* === Uniformizar OPM Atual / Transferido-RPT / Data da transferência === */
+/* rótulo (seu HTML usa <strong>) */
+.details .profile-card .pf-col>strong,
+.profile-card .pf-col>strong {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  line-height: 1.2;
+  color: #6b7280 !important;
+  /* mesmo cinza dos rótulos (Telefone # etc.) */
+}
+
+/* valor */
+.details .profile-card #detOpmAtual,
+.details .profile-card #detTransferidoRpt,
+.details .profile-card #detDataTransferencia,
+.profile-card #detOpmAtual,
+.profile-card #detTransferidoRpt,
+.profile-card #detDataTransferencia {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  line-height: 1.35;
+  color: #111827 !important;
+  /* mesma cor dos valores (ex.: número do telefone) */
+}
+
+/* === Uniformizar rótulo/valor dos campos que usam <strong> no perfil === */
+/* rótulo */
+.details .profile-card .pf-col>strong,
+.profile-card .pf-col>strong {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  line-height: 1.2;
+  color: #6b7280 !important;
+  /* mesmo cinza dos rótulos (Telefone #, etc.) */
+}
+
+/* valor (o elemento logo após o <strong>) */
+.details .profile-card .pf-col>strong+div,
+.profile-card .pf-col>strong+div {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  line-height: 1.35;
+  color: #111827 !important;
+  /* mesma cor dos valores (ex.: nº do telefone) */
+}
+
+/* === Uniformizar OPM Atual / Transferido-RPT / Data da transferência === */
+/* RÓTULO: funciona se for <strong> ou .label */
+aside.profile-card .pf-row .pf-col>strong,
+aside.profile-card .pf-row .pf-col>.label,
+.profile-card .pf-row .pf-col>strong,
+.profile-card .pf-row .pf-col>.label {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  line-height: 1.2;
+  color: #6b7280 !important;
+  /* mesmo cinza dos rótulos (Telefone #, etc.) */
+}
+
+/* VALOR: funciona se for .value OU “o elemento logo após o <strong>” OU pelos IDs */
+aside.profile-card .pf-row .pf-col>.value,
+aside.profile-card .pf-row .pf-col>strong+*,
+.profile-card .pf-row .pf-col>.value,
+.profile-card .pf-row .pf-col>strong+*,
+/* garantias por id, se existirem */
+.profile-card #detOpmAtual,
+.profile-card #detTransferidoRpt,
+.profile-card #detDataTransferencia {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  line-height: 1.35;
+  color: #111827 !important;
+  /* mesma cor dos valores (nº do telefone, email) */
+}
+
+/* Tipografia padrão dos campos do perfil */
+.profile-card .label {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #6b7280;
+}
+
+.profile-card .value {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
+  color: #111827;
+}
+
+.profile-card .label {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #6b7280;
+}
+
+.profile-card .value {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
+  color: #111827;
+}
+
+/* === FIX FINAL: OPM Atual / Transferido-RPT / Data da transferência === */
+/* RÓTULO: força o mesmo estilo de "Telefone #", "Email", etc. */
+.details aside.profile-card .pf-row .pf-col>.label,
+aside.profile-card .pf-row .pf-col>.label {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  line-height: 1.2;
+  color: #6b7280 !important;
+  /* cinza dos rótulos */
+}
+
+/* VALOR: força o mesmo estilo dos valores (nº de telefone, email, etc.) */
+.details aside.profile-card #detOpmAtual,
+.details aside.profile-card #detTransferidoRpt,
+.details aside.profile-card #detDataTransferencia,
+aside.profile-card #detOpmAtual,
+aside.profile-card #detTransferidoRpt,
+aside.profile-card #detDataTransferencia {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  line-height: 1.35;
+  color: #111827 !important;
+  /* texto escuro dos valores */
+}
+
+/* Tipografia padrão do perfil (igual aos campos que já estão corretos) */
+aside.profile-card .label {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #6b7280;
+  /* cinza do “Telefone #”, etc. */
+}
+
+aside.profile-card .value {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
+  color: #111827;
+  /* mesma cor dos valores */
+}
+
+/* Veículos: botão à direita com respiro da última linha */
+#tab-veiculos .grid-3 .field.field-add-veic {
+  grid-column: 1 / -1;
+  /* ocupa a linha toda da grid */
+  display: flex;
+  justify-content: flex-end;
+  /* empurra o botão para a direita */
+  margin-top: 10px;
+  /* espaço para não colar no Licenciamento */
+}
+
+#tab-veiculos .grid-3 .field.field-add-veic .btn {
+  min-width: max-content;
+  /* evita “amassar” o botão */
+}
+
+
+/* ===== Modal: centralização e topo ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 99999;
+  /* bem acima */
+  align-items: center;
+  /* para usar flex-centering */
+  justify-content: center;
+}
+
+.modal.show,
+.modal[aria-hidden="false"] {
+  display: flex;
+  /* aberto (usa flex no seu layout) */
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal .modal-content {
+  position: relative;
+  max-width: 860px;
+  width: calc(100% - 48px);
+  margin: 0 auto;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(2, 6, 23, 0.35);
+  z-index: 100000;
+  padding: 22px 28px;
+  box-sizing: border-box;
+  /* por segurança, centraliza internamente também */
+  transform: none !important;
+}
+
+/* garante que containers de layout não fiquem acima do modal */
+.layout,
+.sidebar,
+.details,
+.topbar {
+  z-index: auto !important;
+}
+
+/* Botões desabilitados: só visual, SEM bloquear clique (deixa JS decidir) */
+.btn.disabled,
+.icon-btn.disabled,
+.topbar .disabled {
+  opacity: 0.5;
+  filter: grayscale(0.3);
+  cursor: default;
+  /* NÃO usar pointer-events: none */
+}
+
+/* Estado visual de desabilitado, sem bloquear clique (JS decide) */
+.btn.disabled,
+.icon-btn.disabled,
+.topbar .disabled {
+  opacity: 0.5;
+  filter: grayscale(0.3);
+  cursor: default;
+  /* sem pointer-events:none */
+}
+
+/* === ATS: Card Veículos (padrão Documentos) === */
+.card.veics .row-line {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 0;
+  margin-top: -2px;
+  border-top: 0;
+}
+
+
+.card.veics .row-line:first-of-type {
+  margin-top: -6px;
+}
+
+
+/* conteúdo em grade: Marca, Modelo, Cor, Ano, Placa, Cartão/Validade, Print */
+.card.veics .veic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 0.9fr 0.7fr 0.9fr 1fr auto;
+  gap: 4px 16px;
+  align-items: center;
+}
+
+/* rótulo pequeno e cinza, valor preto e sem quebra */
+.card.veics .veic-grid .field .muted {
+  font-size: 12px;
+  color: #6b7280;
+  /* cinza-500 */
+  font-weight: 700;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+
+.card.veics .veic-grid .field>div:last-child {
+  font-weight: 600;
+  color: #111827;
+  /* cinza-900 */
+  white-space: nowrap;
+  /* mantém tudo na mesma linha */
+}
+
+/* botão Print pequeno alinhado à direita */
+.card.veics .veic-grid .btn.btn-sm.btn-outline {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+
+/* remove a etiqueta "Cartão" e mantém só o número */
+.chip-label {
+  display: none !important;
+}
+
+.pc-chip {
+  gap: 0;
+}
+
+/* ===== Cartão de Estacionamento — ajustes de layout ===== */
+#cartao-estacionamento {
+  --muted: #6b7280;
+}
+
+/* centralizar VALIDADE e PLACA */
+#cartao-estacionamento .validade,
+#cartao-estacionamento .placa {
+  text-align: center;
+}
+
+/* VALIDADE — mantém grande e bem alinhado */
+#cartao-estacionamento .validade .value {
+  display: block;
+  line-height: 1;
+}
+
+/* PLACA — caixa forte e espaçada */
+#cartao-estacionamento .placa .value {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+  font-size: clamp(22px, 3.5vw, 30px);
+}
+
+/* Aumentar um pouco Marca/Modelo (valores) */
+#cartao-estacionamento .marca-modelo .value {
+  font-size: clamp(14px, 1.7vw, 17px);
+  font-weight: 600;
+}
+
+/* Padronizar rótulos (todos) */
+#cartao-estacionamento .label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+/* Diminuir um pouco o nome (valor do CONDUTOR) */
+#cartao-estacionamento .condutor .value {
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.1;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+/* Badge “Cartão” centralizado abaixo de COR */
+#cartao-estacionamento .badge-cartao {
+  display: block;
+  width: max-content;
+  margin: 0.5rem auto 0;
+  padding: 0.25rem 0.7rem;
+  border-radius: 0.75rem;
+  background: #ef4444;
+  /* vermelho */
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.25);
+}
+
+/* Botão imprimir abaixo do cartão */
+.print-below {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+.print-below .btn-print {
+  position: static;
+  /* garante fora do cartão */
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.print-below .btn-print:hover {
+  transform: translateY(-1px);
+}
+
+/* Remove traço/linha antes de “Autorizado por” se vier de CSS */
+#cartao-estacionamento .autorizado-por::before,
+#cartao-estacionamento .autorizado::before,
+#cartao-estacionamento .assinatura::before {
+  content: none !important;
+  border: none !important;
+}
+
+#cartao-estacionamento .autorizado-line {
+  display: none;
+}
+
+/* caso seja <hr> */
+
+/* Pequenos ajustes visuais gerais */
+#cartao-estacionamento .cor .value {
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* =========================
+   CARTÃO DE ESTACIONAMENTO
+   Ajuste tipografia + anti-itálico
+   ========================= */
+
+/* container geral do cartão atual */
+.pc-card-final {
+  /* não mexo em borda, sombra, padding, etc
+     pra não desconfigurar o que já estava ok */
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+  /* mantém chumbo/azul-escuro que você já usa por patente */
+}
+
+/* força todo texto interno a NÃO ser itálico
+   sem resetar o resto do layout */
+.pc-card-final,
+.pc-card-final * {
+  font-style: normal !important;
+  font-variation-settings: "slnt" 0 !important;
+  transform: skew(0deg) !important;
+}
+
+/* ===== topo (Validade) ===== */
+
+/* rótulo "Validade" */
+.pc-top-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #4b5563;
+  /* cinza médio, discreto */
+  line-height: 1.3;
+  text-align: center;
+  margin: 0 0 4px 0;
+}
+
+/* valor "MAI 2025" */
+.pc-top-value-strong {
+  font-size: 28px;
+  /* maior pra dar destaque */
+  font-weight: 700;
+  color: currentColor;
+  /* usa a cor da patente (vinho / azul / chumbo) */
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+}
+
+/* garante que o bloco da validade fique centralizado verticalmente
+   alinhado com o bloco do Nº */
+.pc-top-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  /* se quiser centralizar mais: center */
+  text-align: center;
+}
+
+/* ===== blocos cinza ===== */
+
+.pc-cell {
+  background: #f5f6f8;
+  border: 1px solid #dce1e8;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  padding: 16px 12px;
+  min-height: 112px;
+  /* mantém altura confortável */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* rótulo pequeno (Marca/Modelo, Placa, etc) */
+.pc-cell-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #4b5563;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+/* valor normal (Marca/Modelo, Placa, Cor) */
+.pc-cell-value {
+  font-size: 20px;
+  /* maior pra dar peso visual */
+  font-weight: 700;
+  color: #1f2937;
+  text-transform: uppercase;
+  line-height: 1.25;
+  margin: 0;
+  word-break: break-word;
+}
+
+/* campo Nº grande */
+.pc-cell-value-num {
+  font-size: 60px;
+  /* ainda mais destaque */
+  font-weight: 700;
+  color: currentColor;
+  /* vinho / azul / chumbo conforme patente */
+  line-height: 1;
+  text-align: center;
+  margin: 0;
+  word-break: break-word;
+}
+
+/* ===== nome do condutor ===== */
+.pc-name-text {
+  font-size: 28px;
+  /* destaque similar à validade */
+  font-weight: 700;
+  color: currentColor;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 4px 0 0 0;
+  word-break: break-word;
+  text-align: left;
+}
+
+/* linha separadora antes do rodapé */
+.pc-separator {
+  width: 100%;
+  height: 1px;
+  background: #dce1e8;
+  border-radius: 1px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+/* ===== rodapé ===== */
+.pc-footer-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.pc-foot-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+  /* cinza discreto */
+  line-height: 1.3;
+  margin: 0 0 4px 0;
+  text-align: right;
+}
+
+.pc-foot-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: currentColor;
+  /* mesma cor da patente */
+  line-height: 1.3;
+  margin: 0;
+  text-align: right;
+}
+
+/* ===== garante que as duas colunas (Marca/Modelo + Placa) e (Nº + Cor)
+   fiquem niveladas e o gap entre linhas fique igual ===== */
+.pc-mid-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.pc-mid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== temas de cor por patente já existentes ===== */
+.theme-tropa {
+  color: #1f2937;
+}
+
+/* soldado / cabo = chumbo/preto */
+.theme-subten {
+  color: #7a0000;
+}
+
+/* 3º Sgt → Subten = vinho */
+.theme-oficial {
+  color: #1e3a8a;
+}
+
+/* aspirante → coronel = azul marinho */
+
+/* Célula específica do número grande */
+.pc-cell-num {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* centraliza verticalmente o conteúdo */
+  align-items: center;
+  /* centraliza horizontalmente TUDO (label + número) */
+  text-align: center;
+}
+
+.pc-cell-num .pc-cell-label {
+  width: 100%;
+  text-align: center;
+}
+
+.pc-cell-num .pc-cell-value-num {
+  width: 100%;
+  text-align: center;
+}
+
+.member-secret-flag {
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background-color: #fff;
+  border: 2px solid #1e3a8a;
+  /* azul escuro */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+/* Ícone de IR vigente no card lateral */
+.item .ir-flag-lateral,
+.member-item .ir-flag-lateral {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  font-size: 14px;
+  color: #01043a;
+  /* cor do icone */
+  opacity: 0.85;
+}
+
+.item.selected .ir-flag-lateral,
+.member-item.selected .ir-flag-lateral {
+  color: #cd9b06;
+  /* cor do icone selecionado */
+  opacity: 1;
+}
+
+.member-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.member-main-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.member-rank {
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.2;
+}
+
+.member-re {
+  font-size: 14px !important;
+  color: #00102e;
+  line-height: 1.2;
+}
+
+.member-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.member-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  background-color: #e5e7eb;
+  color: #9ca3af;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* bolinha */
+.secret-flag {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background-color: #f9fafb;
+  /* fundo bem claro */
+  border: 2px solid #1e293b;
+  /* borda azul escuro/cinza grafite */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* wrapper do ícone */
+.secret-flag-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* svg do escudo */
+.secret-flag-svg {
+  width: 18px;
+  height: 18px;
+  fill: #1e293b;
+  /* mesmo tom escuro que a borda */
+}
+
+/* card padrão da barra lateral */
+.member-item {
+  background-color: #fff;
+  color: #1f2937;
+  position: relative;
+
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  /* borda mais visível */
+  border-radius: 6px;
+  margin-bottom: 8px;
+  padding: 12px;
+}
+
+/* card selecionado (fundo escuro) */
+.member-item.selected {
+  background-color: #0f172a;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+  /* borda mais visível no selecionado */
+}
+
+/* nome no selecionado -> amarelo destaque */
+.member-item.selected .member-name {
+  color: #ffb21e !important;
+  font-weight: 600;
+}
+
+/* posto/graduação e RE no selecionado -> cinza claro */
+.member-item.selected .member-rank {
+  color: #011435 !important;
+}
+
+/* posto/graduação e RE no selecionado -> cinza claro */
+.member-item.selected .member-re {
+  color: #001334 !important;
+}
+
+/* =========================================================
+   Projeto-ATS — UX de Edição no Modal de Cadastro
+   - Campos incompletos
+   - Área de ações (Salvar / Cancelar)
+   
+   ========================================================= */
+
+
+
+/* Área de ações no rodapé do formulário (Salvar / Cancelar) */
+#add-member-modal .edit-actions {
+  display: none;
+  /* é mostrado via JS quando entra em modo "edit" */
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 10px 0 4px;
+  margin-top: 12px;
+  border-top: 1px solid var(--border, #e5e7eb);
+}
+
+/* Botão "Salvar" */
+#add-member-modal .edit-actions .btn-save {
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#add-member-modal .edit-actions .btn-save i {
+  font-size: 0.9rem;
+}
+
+#add-member-modal .edit-actions .btn-save:hover {
+  background: #15803d;
+}
+
+/* Botão "Cancelar" */
+#add-member-modal .edit-actions .btn-cancel {
+  background: #e5e7eb;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: #111827;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#add-member-modal .edit-actions .btn-cancel i {
+  font-size: 0.9rem;
+}
+
+#add-member-modal .edit-actions .btn-cancel:hover {
+  background: #d1d5db;
+}
+
+/* Campos incompletos: destaque em vermelho suave */
+#add-member-modal input.unfilled,
+#add-member-modal select.unfilled,
+#add-member-modal textarea.unfilled {
+  border-color: #dc2626 !important;
+  background: #fef2f2 !important;
+}
+
+#add-member-modal .field.is-unfilled .label,
+#add-member-modal label.unfilled {
+  color: #b91c1c;
+}
+
+/* Opcional: borda leve nos inputs quando em modo edição */
+#add-member-modal form[data-mode="edit"] input,
+#add-member-modal form[data-mode="edit"] select,
+#add-member-modal form[data-mode="edit"] textarea {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25);
+}
+
+/* Em modo "view" você pode suavizar um pouco os campos bloqueados */
+#add-member-modal form[data-mode="view"] input[readonly],
+#add-member-modal form[data-mode="view"] select[disabled],
+#add-member-modal form[data-mode="view"] textarea[readonly] {
+  background: #f9fafb;
+  color: #4b5563;
+  cursor: default;
+}
+
+/* === FOOTER DO MODAL === */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 16px 8px 4px;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 12px;
+}
+
+.btn-cancelar {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  padding: 10px 18px;
+  border-radius: 10px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-cancelar:hover {
+  background: #f3f4f6;
+}
+
+.btn-salvar {
+  background: #0ea5e9;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-salvar:hover {
+  background: #0284c7;
+}
+
+/* Campos opcionais nunca ficam vermelhos */
+.input:not([required]):not(.input-error) {
+  border-color: #e5e7eb !important;
+  box-shadow: none !important;
+}
+
+/* Placeholders opcionais */
+.input[placeholder*="Opcional"] {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Aba ativa mais destacada */
+.tab-btn.active {
+  background: #e0f2fe !important;
+  border-color: #7dd3fc !important;
+  color: #0c4a6e !important;
+  font-weight: 600;
+}
+
+/* Aba normal */
+.tab-btn {
+  transition: all 0.18s ease;
+}
+
+.tab-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* ===== Láureas (profile) ===== */
+.profile-card .laureas-slot {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+}
+
+.laurea-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.laurea-badge {
+  width: 26px;
+  /* ajuste fino do tamanho aqui */
+  height: 26px;
+  border-radius: 6px;
+  object-fit: contain;
+  /* não distorce o desenho */
+  flex-shrink: 0;
+}
+
+/* Switch do filtro de IR vigente */
+.ir-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #111827;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.18s ease, box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.ir-toggle:hover {
+  background: #f9fafb;
+  box-shadow: var(--shadow,
+      0 1px 1px rgba(17, 24, 39, 0.04),
+      0 4px 14px rgba(17, 24, 39, 0.06));
+}
+
+.ir-toggle-label {
+  text-transform: none;
+}
+
+/* Trilho do switch */
+.ir-toggle-track {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  flex-shrink: 0;
+  transition: background 0.18s ease;
+}
+
+/* Bolinha do switch */
+.ir-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+  transition: transform 0.18s ease;
+}
+
+/* Estado LIGADO — o JS já adiciona .is-active no btnIrPending */
+.ir-toggle.is-active .ir-toggle-track {
+  background: #22c55e;
+  /* verde "ON" (troca pra azul se quiser) */
+}
+
+.ir-toggle.is-active .ir-toggle-knob {
+  transform: translateX(20px);
+}
+
+/* Nome completo normal */
+.sidebar .item .member-name {
+  font-weight: 400;
+  /* garante peso normal para todo o nome */
+}
+
+/* Apenas o nome de guerra fica em negrito */
+.sidebar .item .member-name strong {
+  font-weight: 700 !important;
+}
+
+.sidebar .item .member-re {
+  color: #1f2937 !important;
+  /* igual ao nome */
+  font-weight: 500;
+}
+
+.sidebar .item .member-rank {
+  color: #6b7280 !important;
+  /* cinza claro */
+  font-weight: 500;
+}
+
+
+/* ============================
+   Modal "Relatório personalizado"
+   ============================ */
+
+#reportModal .modal-content {
+  max-width: 720px;
+
+  /* ✅ mantém tudo visível na tela */
+  max-height: 86vh;
+
+  /* ✅ permite “área do meio” rolar, footer ficar embaixo */
+  display: flex;
+  flex-direction: column;
+
+  /* ✅ evita o footer “sumir” fora do modal */
+  overflow: hidden;
+}
+
+
+#reportModal .modal-title {
+  margin-bottom: 8px;
+}
+
+#reportModal .modal-desc {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+/* layout em cartões para os grupos */
+#reportModal [data-report-fields] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 16px;
+  align-items: flex-start;
+}
+
+/* ✅ a grade vira a área rolável do modal */
+#reportModal [data-report-fields] {
+  flex: 1 1 auto;
+  /* ocupa o espaço “do meio” */
+  overflow: auto;
+  /* rolagem aqui */
+  padding-right: 2px;
+  /* evita cortar scrollbar */
+}
+
+
+#reportModal [data-report-fields]>div {
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 10px 12px;
+}
+
+/* título de cada grupo (Identificação, Endereços, etc.) */
+#reportModal [data-report-fields]>div>strong,
+#reportModal [data-report-fields] .report-group-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+/* cada checkbox + label */
+#reportModal [data-report-fields] label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #374151;
+  margin-bottom: 4px;
+}
+
+#reportModal [data-report-fields] input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+}
+
+/* footer mais alinhado à direita */
+#reportModal .modal-footer {
+  justify-content: flex-end;
+  gap: 8px;
+
+  /* ✅ footer sempre visível */
+  flex: 0 0 auto;
+
+  /* ✅ separador e “base” */
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+
+/* ============================
+   Modal "Relatório personalizado" - títulos com ícone
+   ============================ */
+
+#reportModal .report-group-title {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+#reportModal .report-group-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#reportModal .report-group-icon i {
+  font-size: 12px;
+}
+
+#reportModal .report-group-label {
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+/* ============================
+   Botões do modal - estilo pill
+   ============================ */
+
+#reportModal .modal-footer button {
+  padding: 8px 20px;
+  font-size: 13px;
+  border-radius: 999px;
+  /* PILL */
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Botão cancelar */
+#reportModal .modal-footer button[data-report-cancel],
+#reportModal .modal-footer button.cancel-btn {
+  background: #e5e7eb;
+  /* cinza-300 */
+  color: #374151;
+  /* cinza-700 */
+}
+
+#reportModal .modal-footer button[data-report-cancel]:hover,
+#reportModal .modal-footer button.cancel-btn:hover {
+  background: #d1d5db;
+  /* cinza-400 */
+}
+
+/* Botão gerar PDF */
+#reportModal .modal-footer button[data-report-confirm],
+#reportModal .modal-footer button.confirm-btn {
+  background: #000a1e;
+  /* azul-600 */
+  color: white;
+  font-weight: 600;
+}
+
+#reportModal .modal-footer button[data-report-confirm]:hover,
+#reportModal .modal-footer button.confirm-btn:hover {
+  background: #02298a;
+  /* azul-700 */
+}
+
+/* wrappers para forçar layout inline em badges existentes 
+.item-icons-bottom .wrap-ir,
+.item-icons-bottom .wrap-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  border-radius: 6px;
+  padding: 0;
+} */
+
+/* responsividade: ícones ainda menores em telas muito estreitas 
+@media (max-width: 420px) {
+  .item-icons-bottom {
+    right: 4px;
+    bottom: 4px;
+    gap: 3px;
+  }
+  .item-icons-bottom > * {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+  }
+  .item-icons-bottom .mdip-icon i,
+  .item-icons-bottom .lcdip-icon i {
+    font-size: 11px;
+  }
+}
+
+/* ===== Ícones laterais — estilo moderno e discreto ===== */
+.side-icon-modern {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.04);
+  /* neutro, translúcido */
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  color: #374151;
+  /* ícone em cinza escuro (discreto) */
+  position: relative;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* pequeno ponto de severidade no topo-direito do círculo */
+.side-icon-modern .severity-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  /* leve contorno para destaque */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* cores discretas para a severity-dot */
+.side-icon-modern .severity-dot.mdip {
+  background: #ef4444;
+}
+
+/* vermelho MDIP */
+.side-icon-modern .severity-dot.lcdip {
+  background: #f59e0b;
+}
+
+/* âmbar LCDIP */
+
+/* leve hover para indicar interatividade (mantém discrição) */
+.side-icon-modern:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(2, 6, 23, 0.06);
+}
+
+/* container bottom-right — mantido pequeno e colado 
+.item-icons-bottom {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  z-index: 9999;
+  pointer-events: auto;
+} */
+
+/* força neutralização de badges embutidos quando necessário 
+.item-icons-bottom > * {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================================
+   Ícones Laterais — Estilo Premium
+   ================================ */
+/*.item-icons-bottom {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  z-index: 9999;
+} */
+
+/* Bolinha cinza clara + ícone cinza escuro */
+.side-icon-modern {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.side-icon-modern i {
+  font-size: 15px;
+}
+
+/* Ponto de severidade (mínimo, discreto) */
+.severity-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* ================================
+   Ícones Laterais — Estilo Premium
+   ================================ */
+/*.item-icons-bottom {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  z-index: 9999;
+  pointer-events: auto;
+} */
+
+/* Bolinha cinza clara + ícone cinza escuro (discreto e profissional) */
+.side-icon-modern {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  position: relative;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.side-icon-modern i {
+  font-size: 15px;
+  color: inherit;
+}
+
+/* Ponto de severidade pequeno e discreto */
+.severity-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+.severity-dot.mdip {
+  background: #ef4444;
+}
+
+/* vermelho */
+.severity-dot.lcdip {
+  background: #f59e0b;
+}
+
+/* âmbar */
+
+/* Forçar neutralização de estilos embutidos quando necessário */
+.item-icons-bottom,
+.item-icons-bottom * {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Bolinha cinza clara + ícone cinza escuro (discreto e profissional) */
+.side-icon-modern {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  position: relative;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.side-icon-modern i {
+  font-size: 15px;
+  color: inherit;
+}
+
+/* Ponto de severidade pequeno e discreto */
+.severity-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+/* Forçar neutralização de estilos embutidos quando necessário 
+.item-icons-bottom,
+.item-icons-bottom * {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* ===== Ícones laterais — estilo moderno e discreto (DEPOIS) ===== 
+.item-icons-bottom {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  z-index: 9999;
+  pointer-events: auto;
+} 
+
+/* Bolinha cinza clara + ícone cinza escuro (discreto e profissional) */
+.side-icon-modern {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  position: relative;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.side-icon-modern i {
+  font-size: 15px;
+  color: inherit;
+}
+
+/* Ponto de severidade pequeno e discreto */
+.severity-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+/* Forçar neutralização de estilos embutidos quando necessário 
+.item-icons-bottom,
+.item-icons-bottom * {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.item-icons-bottom .side-icon-modern * {
+  color: inherit !important;
+  fill: currentColor !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* ================================================================= */
+/* NOVO ESTILO DOS ÍCONES LATERAIS (Gemini) */
+/* ================================================================= */
+
+/* Container dos ícones no canto inferior direito do card */
+.item-icons-bottom {
+  margin-top: 6px;
+  /* fica logo abaixo do RE */
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  /* encostado à direita dentro do card */
+  align-self: flex-end;
+  align-items: center;
+  pointer-events: auto;
+}
+
+/* A "bolinha" base (fundo cinza claro, ícone escuro) */
+.badge-pill {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  border-radius: 50% !important;
+  background-color: #f3f4f6;
+  /* Cinza bem claro (conforme imagem) */
+  border: 1px solid #e5e7eb;
+  /* Borda sutil */
+  color: #4b5563;
+  /* Cor do ícone (Cinza chumbo) */
+
+  display: flex !important;
+  align-items: center;
+  justify-content: right;
+
+  font-size: 11px;
+  /* Tamanho do ícone */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, background-color 0.2s;
+  pointer-events: auto;
+  /* Permite hover no tooltip */
+}
+
+/* Hover suave */
+.badge-pill:hover {
+  background-color: #e2e8f0;
+  color: #1f2937;
+  transform: translateY(-1px);
+}
+
+/* Variação para Card Selecionado (Fundo escuro) */
+/* O ícone fica levemente mais claro para dar contraste */
+.member-item.selected .badge-pill {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+}
+
+/* Ícones de ação no bottom – estilo badge-pill discreto */
+.item-icons-bottom .badge-pill.action-icon {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  background-color: #f3f4f6;
+  /* cinza claro */
+  border: 1px solid #e5e7eb;
+  color: #4b5563;
+  /* cinza escuro */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.item-icons-bottom .badge-pill.action-icon:hover {
+  background-color: #e2e8f0;
+  color: #1f2937;
+  transform: translateY(-1px);
+}
+
+/* Para card selecionado (fundo escuro) */
+.member-item.selected .item-icons-bottom .badge-pill.action-icon {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+}
+
+.member-item.selected .item-icons-bottom .badge-pill.action-icon:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* ================== Cartão de Estacionamento — estilo mockup vertical ================== */
+.parking-card,
+.pc-card-final {
+  position: relative;
+  width: 320px;
+  min-height: 540px;
+  padding-bottom: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --parking-accent: #0f2a50;
+  color: #0f2438;
+}
+
+/* Marca d’água em ondas (substitua por SP depois se quiser SVG do estado) */
+.parking-card::before {
+  content: "";
+  position: absolute;
+  inset: 80px 0 140px 0;
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml;utf8,\
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260'>\
+      <g fill='%23000088'>\
+        <path d='M0 140 C80 110 160 170 240 140 C320 110 400 170 480 140 C560 110 640 170 720 140 V260 H0z'/>\
+      </g>\
+    </svg>");
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+}
+
+/* Topo estilo bilhete */
+.parking-header,
+.pc-card-final .pc-top-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--parking-accent, #0f2a50);
+  color: #fff;
+  padding: 14px 18px;
+  z-index: 3;
+  font-weight: 700;
+}
+
+.pc-top-grid > div:last-child{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.pc-top-title {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.pc-top-label {
+  font-size: 11px;
+  opacity: 0.85;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.pc-top-value {
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  width:100%;
+  letter-spacing: 1px;
+}
+
+/* Corpo */
+.parking-body,
+.pc-card-final .pc-card-body {
+  padding: 18px 18px 20px;
+  z-index: 4;
+  position: relative;
+}
+
+/* Grid principal: info à esquerda, número à direita */
+.pc-main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pc-main-left .field+.field {
+  margin-top: 10px;
+}
+
+
+/* Tipografia campos */
+.label {
+  display: block;
+  font-size: 11px;
+  color: #6b7280;
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.value {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f2438;
+}
+
+/* Número grande (VALIDADE NÚMERO) */
+.pc-main-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.pc-num-label {
+  font-size: 11px;
+  color: #6b7280;
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.parking-number,
+.pc-card-final .pc-cell-value-num {
+  font-size: 56px;
+  font-weight: 900;
+  color: rgba(8, 16, 40, 0.9);
+  line-height: 1;
+}
+
+/* Parte inferior com QR + autorizador */
+.pc-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 12px;
+}
+
+/* QR area */
+.qr-area,
+#parking-qr-canvas {
+  width: 110px;
+  height: 110px;
+  background: #fff;
+  padding: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Autor */
+.autoriza {
+  text-align: right;
+}
+
+.autoriza small {
+  display: block;
+  font-size: 11px;
+  color: #374151;
+  margin-bottom: 4px;
+}
+
+.autor-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: #0f2438;
+}
+
+/* Temas por graduação */
+.parking-card.theme-tropa {
+  --parking-accent: #111827;
+}
+
+.parking-card.theme-subten {
+  --parking-accent: #8b1d1d;
+}
+
+.parking-card.theme-oficial {
+  --parking-accent: #0f2a50;
+}
+
+/* Impressão */
+@media print {
+
+  .parking-card,
+  .pc-card-final {
+    box-shadow: none;
+  }
+
+  .parking-card::before {
+    opacity: 0.12;
+  }
+}
+
+
+.pc-nome-field .value{
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  word-break:break-word;
+  overflow-wrap:anywhere;
+  line-height:1.15;
+  min-height:2.3em;
+}
+
+
+
+.avatar-big {
+  background-size: cover;
+  background-position: center 25%;
+  background-repeat: no-repeat;
+}
+
+
+/* ✅ FIX: Nomes longos não quebram cards */
+.sidebar .item {
+  min-height: 76px;
+  /* altura fixa uniforme */
+  height: auto;
+  overflow: hidden;
+}
+
+.sidebar .member-name {
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+  max-height: 2.6em;
+  /* 2 linhas max */
+  overflow: hidden;
+  word-break: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  display: block;
+  white-space: normal;
+}
+
+/* Mobile: 1 linha só */
+@media (max-width: 768px) {
+  .sidebar .member-name {
+    font-size: 13px !important;
+    max-height: 1.3em;
+  }
+}
+
+
+/* ✅ FIX: sidebar mais larga + cards centrais mais compactos + PJMD mais largo */
+.sidebar {
+  width: 360px !important;
+  /* mantém a lateral esquerda mais larga */
+}
+
+.pjmd {
+  grid-column: 3 !important;
+  grid-row: 1 / 4 !important;
+  align-self: stretch !important;
+}
+
+.cards-grid {
+  grid-template-columns: 0.94fr 0.56fr 1.02fr !important;
+  /* MB/IR/Docs/Veículos ganham largura | Justiça e Disciplina perde largura */
+}
+
+
+/* CONTÊINER PRINCIPAL DO CARD */
+.sidebar .item {
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+}
+
+/* BLOCO FOTO + TEXTO */
+.sidebar .item .item-main {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+}
+
+/* GARANTIA EXTRA */
+.sidebar .item .avatar,
+.sidebar .item .info {
+  align-self: center !important;
+}
+
+
+
+/* ===========================================
+   REALCE VISUAL — INTERSTÍCIO DOS CARDS
+   (override final, não interfere em layout)
+   =========================================== */
+
+/* FUNDO DO CONTAINER */
+.sidebar {
+  background: #e5e7eb !important;
+  /* cinza claro perceptível */
+  padding: 8px !important;
+}
+
+/* CARD BASE */
+.sidebar .item {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  margin-bottom: 8px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* REMOVE ÚLTIMA MARGEM (opcional) */
+.sidebar .item:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* CARD SELECIONADO */
+.sidebar .item.selected {
+  background: #0f172a !important;
+  /* mantém destaque escuro */
+}
+
+/* HOVER SUAVE (não conflita com selected) */
+.sidebar .item:not(.selected):hover {
+  background: #f9fafb !important;
+}
+
+/* ===========================================
+   COMPACTAÇÃO VERTICAL — CARDS DIREITA
+   =========================================== */
+
+/* Reduz padding geral do card */
+.cards-grid .card {
+  padding: 14px 16px !important;
+}
+
+/* Cabeçalho / topo do card (foto + nome) */
+.cards-grid .card-header,
+.cards-grid .profile-header {
+  margin-bottom: 10px !important;
+}
+
+/* Remove espaçamento exagerado entre seções */
+.cards-grid .card section,
+.cards-grid .card .section,
+.cards-grid .card .block {
+  margin-bottom: 10px !important;
+}
+
+/* Grid interno de dados (duas colunas) */
+.cards-grid .card .grid,
+.cards-grid .card .info-grid,
+.cards-grid .card .details-grid {
+  row-gap: 6px !important;
+  column-gap: 14px !important;
+}
+
+/* Títulos pequenos (labels) */
+.cards-grid .card .label,
+.cards-grid .card .row-head {
+  margin-bottom: 2px !important;
+  line-height: 1.15 !important;
+}
+
+/* Valores */
+.cards-grid .card .value,
+.cards-grid .card .row-sub {
+  line-height: 1.25 !important;
+}
+
+/* Separadores horizontais */
+.cards-grid .card hr,
+.cards-grid .card .divider {
+  margin: 10px 0 !important;
+}
+
+/* Evita espaço fantasma no final */
+.cards-grid .card>*:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ===========================================
+   UNIFICAÇÃO DE SUPERFÍCIE — TODOS OS CARDS
+   =========================================== */
+
+/* FUNDO DOS CONTAINERS (esquerda e direita) */
+.sidebar,
+.cards-grid,
+.main-content,
+.content-area {
+  background: #e5e7eb !important;
+  /* mesmo cinza-base */
+}
+
+/* SUPERFÍCIE DOS CARDS (mesma cor em tudo) */
+.sidebar .item,
+.cards-grid .card,
+.main-content .card,
+.content-area .card {
+  background: #f8fafc !important;
+  /* branco suave (não puro) */
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* CARD SELECIONADO (sidebar) */
+.sidebar .item.selected {
+  background: #0f172a !important;
+}
+
+/* HOVER CONSISTENTE */
+.sidebar .item:not(.selected):hover,
+.cards-grid .card:hover {
+  background: #f1f5f9 !important;
+}
+
+/* Destaque do termo buscado */
+.search-hit {
+    background: #fff3a3;
+    color: #000;
+    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.35);
+    border-radius: 4px;
+    padding: 0 2px;
+}
+
+/* DARK MODE */
+/* highlight geral da busca */
+.search-hit {
+  background: #fff3a3;
+  color: #000;
+  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.35);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+/* DARK MODE — força em qualquer área */
+html.theme-dark .search-hit,
+html.theme-dark * .search-hit,
+body.dark .search-hit,
+body.dark * .search-hit,
+.dark-theme .search-hit,
+.dark-theme * .search-hit {
+  background: #ffd54f !important;
+  color: #111827 !important;
+  box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.45) !important;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+
+
+/* Profile Card — permitir quebra de linha */
+.pf-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Profile Card — Redes Sociais em linha própria */
+.pf-col.pf-social {
+  display: block !important;
+  width: 100% !important;
+}
+
+/* Profile Card — Título (Posto + Nome de Guerra) */
+.profile-card .pf-title {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  margin-top: 6px;
+  margin-bottom: 8px;
+  line-height: 1.15;
+  color: #111827;
+  /* cinza quase preto */
+}
+
+/* Nome de guerra em destaque */
+.profile-card .pf-title strong {
+  font-weight: 800;
+}
+
+/* Posto / Graduação — tom de apoio */
+.profile-card .pf-title .pf-posto {
+  color: #38393b;
+  /* cinza elegante (Tailwind gray-500) */
+  font-weight: 500;
+  margin-right: 6px;
+}
+
+/* Profile Card — RE */
+.profile-card .re {
+  font-size: 0.92rem;
+  color: #6b7280;
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.profile-card .name {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.profile-card .posto {
+  font-size: 0.96rem;
+  color: #444;
+  margin: 3px 0 12px;
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* ATS: trava visual antes do login */
+.ats-auth-lock body>*:not(#ats-login-overlay) {
+  visibility: hidden !important;
+}
+
+/* ATS: garante visibilidade do modal de troca de senha mesmo com lock */
+#ats-change-pass-overlay,
+#ats-change-pass-overlay * {
+  visibility: visible !important;
+}
+
+/* 🔒 Enquanto não autenticado, não tenta carregar imagens */
+.ats-auth-lock img {
+  display: none !important;
+}
+
+.ats-auth-lock .photo,
+.ats-auth-lock .avatar {
+  background: #eee;
+}
+
+/* ===== Pesquisas: histórico com scroll (único scroll do modal) ===== */
+#pesquisaModal #pesqHistoryWrap {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+
+/* ================= TOPBAR: empurra CENTER para a esquerda e impede sobreposição ================= */
+
+.topbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+}
+
+/* LEFT sempre à esquerda */
+.topbar-left {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+}
+
+/* Centro fica “antes” do bloco da direita, ocupando a faixa azul */
+.topbar-center {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  position: static !important;
+  transform: none !important;
+
+  /* empurra o centro para a direita */
+  margin-left: auto !important;
+
+  /* mas deixa um respiro antes da direita (IR vigente etc) */
+  margin-right: 18px !important;
+
+  flex: 0 0 auto !important;
+  z-index: 10 !important;
+}
+
+/* direita continua colada no canto */
+.topbar-right {
+  margin-left: 0 !important;
+  /* <-- importante: não disputar com o center */
+  justify-content: flex-end !important;
+  position: relative !important;
+  z-index: 30 !important;
+}
+
+/* RIGHT: sempre colado na direita */
+.topbar-right {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  margin-left: auto !important;
+  /* <- garante que RIGHT vai para a direita */
+  justify-content: flex-end !important;
+
+  position: relative !important;
+  z-index: 30 !important;
+  /* <- switch fica sempre clicável */
+}
+
+/* extra: garante que o switch do IR não seja coberto */
+#btnIrPending {
+  position: relative !important;
+  z-index: 50 !important;
+}
+
+#atsBellBtn {
+  margin-left: 8px;
+}
+
+/* === SEARCH CLEAN FIX DEFINITIVO === */
+
+.topbar .search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+.topbar .search-wrap>#search {
+  width: 100%;
+  padding-right: 38px !important;
+}
+
+.topbar .search-wrap>#btnSearchClear {
+  position: absolute !important;
+  right: 8px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+
+  border: none;
+  background: rgba(0, 0, 0, .08);
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1;
+
+  color: #555;
+  cursor: pointer;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity .15s ease, background .15s ease, color .15s ease;
+}
+
+.topbar .search-wrap.has-text>#btnSearchClear {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.topbar .search-wrap>#btnSearchClear:hover {
+  background: rgba(0, 0, 0, .18);
+  color: #111;
+}
+
+/* ===== Pill (badge) ===== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill-danger {
+  background: #b21717;
+  /* vermelho */
+  color: #fff;
+  /* texto branco */
+}
+
+
+/* =========================
+   THEME TOGGLE (Topbar)
+   ========================= */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-toggle-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.theme-toggle-ico {
+  font-size: 14px;
+  line-height: 1;
+  opacity: .9;
+}
+
+.theme-toggle-track {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  display: inline-block;
+}
+
+.theme-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .25);
+  transition: transform .18s ease;
+}
+
+/* estado ON (escuro) */
+html.theme-dark .theme-toggle-track {
+  background: #1f2a44;
+}
+
+html.theme-dark .theme-toggle-knob {
+  transform: translateX(20px);
+}
+
+/* =========================
+   DARK MODE OVERRIDES
+   (sem reescrever seu CSS inteiro)
+   ========================= */
+html.theme-dark body {
+  background: #0b1220;
+  color: #e5e7eb;
+}
+
+/* Topbar */
+html.theme-dark .topbar {
+  background: #0f1a2e;
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+}
+
+html.theme-dark .tab {
+  color: #cbd5e1;
+}
+
+html.theme-dark .tab.is-active {
+  background: #111c33;
+  border-color: rgba(255, 255, 255, .14);
+  color: #fff;
+}
+
+/* ícones */
+html.theme-dark .action-icon {
+  color: #e5e7eb;
+}
+
+html.theme-dark .action-icon:hover {
+  color: #60a5fa;
+}
+
+html.theme-dark .action-icon.danger {
+  color: #f87171;
+}
+
+html.theme-dark .action-icon.danger:hover {
+  color: #ef4444;
+}
+
+/* Sidebar (lista) */
+html.theme-dark .sidebar {
+  background: #0f172a;
+  border-right: 1px solid rgba(255, 255, 255, .10);
+}
+
+html.theme-dark .sidebar .item,
+html.theme-dark .sidebar .member-item {
+  background: #0b1220 !important;
+  border-color: rgba(255, 255, 255, .10) !important;
+}
+
+html.theme-dark .sidebar .member-rank {
+  color: #94a3b8 !important;
+}
+
+html.theme-dark .sidebar .member-re {
+  color: #cbd5e1 !important;
+}
+
+/* Painel / Cards */
+html.theme-dark .card,
+html.theme-dark .details {
+  background: transparent;
+}
+
+html.theme-dark .card {
+  background: #0f172a;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+
+html.theme-dark .card-title,
+html.theme-dark .card-header h3,
+html.theme-dark .row-head {
+  color: #e5e7eb;
+}
+
+html.theme-dark .row-sub {
+  color: #cbd5e1;
+}
+
+html.theme-dark .row-line {
+  border-top-color: rgba(255, 255, 255, .08);
+}
+
+/* inputs / modal */
+html.theme-dark input,
+html.theme-dark select,
+html.theme-dark textarea {
+  background: #0b1220;
+  color: #e5e7eb;
+  border-color: rgba(255, 255, 255, .14);
+}
+
+html.theme-dark .modal .modal-content {
+  background: #0f172a;
+}
+
+html.theme-dark .modal .modal-title {
+  color: #e5e7eb;
+}
+
+
+/* ============================================================
+   DARK MODE — AJUSTE FINAL ESTILO MOCKUP
+   ============================================================ */
+
+html.theme-dark body {
+  background: #0b1220 !important;
+  /* fundo principal */
+  color: #e5e7eb;
+}
+
+/* ================= TOPBAR (mais clara para destacar) ================= */
+html.theme-dark .topbar {
+  background: #14213d !important;
+  /* azul mais claro */
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+/* filtros da topbar */
+html.theme-dark .tab {
+  background: #1c2a4d !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+}
+
+html.theme-dark .tab:hover {
+  background: #223361 !important;
+}
+
+html.theme-dark .tab.is-active {
+  background: #2563eb !important;
+  color: #fff !important;
+  border-color: #2563eb !important;
+}
+
+/* ================= SIDEBAR ================= */
+html.theme-dark .sidebar {
+  background: #0f172a !important;
+  /* mais escura que os cards */
+  border-right: 1px solid rgba(255, 255, 255, .08) !important;
+}
+
+/* cards da sidebar */
+html.theme-dark .member-item,
+html.theme-dark .sidebar .item {
+  background: #111c33 !important;
+  border: 1px solid rgba(255, 255, 255, .05) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+}
+
+/* card lateral selecionado */
+html.theme-dark .member-item.active,
+html.theme-dark .member-item.is-active {
+  background: #1e3a8a !important;
+  border: 1px solid #2563eb !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, .35);
+}
+
+html.theme-dark .member-name {
+  color: #f1f5f9 !important;
+}
+
+html.theme-dark .member-rank,
+html.theme-dark .member-re {
+  color: #94a3b8 !important;
+}
+
+/* ================= ÁREA CENTRAL (interstícios escuros) ================= */
+html.theme-dark .layout,
+html.theme-dark .details,
+html.theme-dark .details-grid,
+html.theme-dark .cards-grid,
+html.theme-dark .main-content,
+html.theme-dark .content-area {
+  background: #0b1220 !important;
+}
+
+/* ================= CARDS ================= */
+html.theme-dark .card,
+html.theme-dark .profile-card {
+  background: #111c33 !important;
+  /* um pouco mais claro que o fundo */
+  border: 1px solid rgba(255, 255, 255, .06) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45) !important;
+  /* efeito saltando */
+  border-radius: 14px;
+}
+
+/* títulos */
+html.theme-dark .card-title,
+html.theme-dark .card-header h3,
+html.theme-dark .row-head {
+  color: #e2e8f0 !important;
+}
+
+/* valores */
+html.theme-dark .value,
+html.theme-dark .row-sub {
+  color: #cbd5e1 !important;
+}
+
+/* ================= BOTÕES ================= */
+html.theme-dark .icon-btn,
+html.theme-dark button {
+  background: #1c2a4d !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+}
+
+html.theme-dark .icon-btn:hover,
+html.theme-dark button:hover {
+  background: #223361 !important;
+}
+
+/* botão principal */
+html.theme-dark .btn-primary,
+html.theme-dark .new-button,
+html.theme-dark .btn-novo {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+}
+
+/* ================= INPUTS ================= */
+html.theme-dark input,
+html.theme-dark select,
+html.theme-dark textarea {
+  background: #0f172a !important;
+  color: #e5e7eb !important;
+  border-color: rgba(255, 255, 255, .15) !important;
+}
+
+/* ================= MÁSCARAS D'ÁGUA ================= */
+html.theme-dark .watermark,
+html.theme-dark .bg-icon {
+  opacity: .12 !important;
+  /* mais visível */
+  filter: brightness(1.3);
+}
+
+/* ================= DIVISORES ================= */
+html.theme-dark .row-line,
+html.theme-dark hr {
+  border-color: rgba(255, 255, 255, .08) !important;
+}
+
+/* =========================
+   DARK MODE — PATCH FINAL
+   (valores legíveis, watermark, sem hover, seleção persistente, badge admin)
+  
+   ========================= */
+
+/* 1) VALORES (conteúdo) — deixa quase branco */
+html.theme-dark .value,
+html.theme-dark .row-sub,
+html.theme-dark .cards-grid .value,
+html.theme-dark .cards-grid .row-sub,
+html.theme-dark .main-content .value,
+html.theme-dark .main-content .row-sub,
+html.theme-dark .content-area .value,
+html.theme-dark .content-area .row-sub,
+html.theme-dark .pf-col .value {
+  color: #e8eef7 !important;
+  /* quase branco */
+  opacity: 1 !important;
+}
+
+/* Alguns valores podem estar em <span>, <div> ou <td> sem classe */
+html.theme-dark .card td,
+html.theme-dark .card .cell,
+html.theme-dark .card .field-value {
+  color: #e8eef7 !important;
+}
+
+/* 2) WATERMARK — mais visível (clara) */
+html.theme-dark .watermark,
+html.theme-dark .bg-icon {
+  opacity: .22 !important;
+  filter: brightness(1.75) saturate(1.35) !important;
+}
+
+/* 3) DESATIVAR HOVER nos cards da esquerda (evita “flash” ruim) */
+html.theme-dark .member-item:hover,
+html.theme-dark .sidebar .item:hover {
+  background: inherit !important;
+  border-color: inherit !important;
+  box-shadow: inherit !important;
+  transform: none !important;
+}
+
+/* 4) SELEÇÃO PERSISTENTE (active não pode ser sobrescrito por hover)
+      - força o active sempre acima
+      - e mantém azul mais claro */
+html.theme-dark .member-item.active,
+html.theme-dark .member-item.is-active,
+html.theme-dark .sidebar .item.active,
+html.theme-dark .sidebar .item.is-active {
+  background: #15284a !important;
+  border: 1px solid rgba(37, 99, 235, .45) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35) !important;
+}
+
+/* Se o hover ainda estiver ganhando, este garante prioridade */
+html.theme-dark .member-item.active:hover,
+html.theme-dark .member-item.is-active:hover,
+html.theme-dark .sidebar .item.active:hover,
+html.theme-dark .sidebar .item.is-active:hover {
+  background: #15284a !important;
+  border: 1px solid rgba(37, 99, 235, .45) !important;
+}
+
+/* 5) BOTÃO "admin (admin)" na topbar — deixar azul como os demais botões */
+html.theme-dark .topbar .auth-badge,
+html.theme-dark .topbar .user-badge,
+html.theme-dark #authBadge,
+html.theme-dark #userBadge,
+html.theme-dark .topbar .pill,
+html.theme-dark .topbar .user-pill,
+html.theme-dark .topbar .user-chip {
+  background: #1c2a4d !important;
+  /* mesmo azul dos botões */
+  color: #e5e7eb !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+}
+
+html.theme-dark .topbar .auth-badge:hover,
+html.theme-dark .topbar .user-badge:hover,
+html.theme-dark #authBadge:hover,
+html.theme-dark #userBadge:hover,
+html.theme-dark .topbar .pill:hover,
+html.theme-dark .topbar .user-pill:hover,
+html.theme-dark .topbar .user-chip:hover {
+  background: #223361 !important;
+}
+
+/* ============================================================
+   DARK MODE — FIXES (seleção sidebar .item.selected, valores legíveis,
+   watermark mais visível, hover discreto/desativado, badge admin)
+  
+   ============================================================ */
+
+/* 0) badge "admin (admin)" (inline style no #atsAuthBadge) */
+html.theme-dark #atsAuthBadge {
+  background: #1c2a4d !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+}
+
+html.theme-dark #atsAuthBadge:hover {
+  background: #223361 !important;
+}
+
+/* 1) SIDEBAR: o item real é ".sidebar .item" e seleciona com ".selected" */
+html.theme-dark .sidebar {
+  background: #0f172a !important;
+}
+
+html.theme-dark .sidebar .item {
+  background: #111c33 !important;
+  border: 1px solid rgba(255, 255, 255, .06) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .40) !important;
+}
+
+/* seleção PERSISTENTE (sem depender de hover) */
+html.theme-dark .sidebar .item.selected {
+  background: #15284a !important;
+  border: 1px solid rgba(37, 99, 235, .45) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35) !important;
+}
+
+/* 2) HOVER: deixa discreto ou “neutro” (não apaga a seleção) */
+html.theme-dark .sidebar .item:not(.selected):hover {
+  background: #111c33 !important;
+  /* igual ao normal (efeito mínimo) */
+  border-color: rgba(255, 255, 255, .08) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .40) !important;
+}
+
+/* segurança: se algum hover ainda “ganhar” em cima do selected */
+html.theme-dark .sidebar .item.selected:hover {
+  background: #15284a !important;
+  border-color: rgba(37, 99, 235, .45) !important;
+}
+
+/* 3) VALORES (conteúdo) — cobre EXATAMENTE os seletores do seu bloco “TIPOGRAFIA PADRÃO” */
+html.theme-dark .card.card-documentos .field span,
+html.theme-dark .details .cards-grid .card.mb .row-sub,
+html.theme-dark .details .cards-grid .card.ir .row-sub,
+html.theme-dark .details .cards-grid .card.veics .veic-grid .field span,
+html.theme-dark .details .cards-grid .card.pjmd .pjmd-grid .field .row-sub,
+html.theme-dark .details .cards-grid .card.pjmd .row-tight .row-sub,
+html.theme-dark .profile-card .profile-fields .value {
+  color: #e8eef7 !important;
+  /* quase branco */
+}
+
+/* extras comuns (caso algum valor venha fora desses seletores) */
+html.theme-dark .details .cards-grid .card td,
+html.theme-dark .details .cards-grid .card .field-value,
+html.theme-dark .details .cards-grid .card .value {
+  color: #e8eef7 !important;
+}
+
+/* 4) RÓTULOS dos cards (exceto o perfil que você disse que já está perfeito):
+   suaviza “branco estourado” nos demais */
+html.theme-dark .details .cards-grid .card .row-head,
+html.theme-dark .card.card-documentos .field label,
+html.theme-dark .details .cards-grid .card.veics .veic-grid .field label,
+html.theme-dark .details .cards-grid .card.pjmd .pjmd-grid .field .row-head {
+  color: #cbd5e1 !important;
+  /* cinza claro (não branco) */
+}
+
+/* 5) WATERMARK — um pouco mais visível */
+html.theme-dark .watermark,
+html.theme-dark .bg-icon {
+  opacity: .22 !important;
+  filter: brightness(1.8) saturate(1.25) !important;
+}
+
+/* ============================================================
+   DARK MODE — FIX FINAL
+   1) Remove hover/seleção nos cards da direita
+   2) Força valores visíveis (sem estourar os rótulos)
+   
+   ============================================================ */
+
+/* 1) REMOVER HOVER/SELEÇÃO dos cards (direita/centro) */
+html.theme-dark .details .cards-grid .card:hover,
+html.theme-dark .details .cards-grid .card:focus,
+html.theme-dark .details .cards-grid .card:focus-within {
+  background: #111c33 !important;
+  /* não clareia */
+  border-color: rgba(255, 255, 255, .06) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45) !important;
+  /* igual ao normal */
+  transform: none !important;
+  filter: none !important;
+  outline: none !important;
+}
+
+/* Se existir algum "highlight" por pseudo-elemento */
+html.theme-dark .details .cards-grid .card:hover::before,
+html.theme-dark .details .cards-grid .card:hover::after {
+  opacity: 0 !important;
+}
+
+/* 2) VALORES VISÍVEIS (FORÇA) — aplica em todo texto dentro do card */
+html.theme-dark .details .cards-grid .card,
+html.theme-dark .details .cards-grid .card * {
+  color: #e8eef7 !important;
+  /* quase branco */
+}
+
+/* 3) MAS mantém rótulos/headers mais suaves (para não ficar tudo branco) */
+html.theme-dark .details .cards-grid .card .label,
+html.theme-dark .details .cards-grid .card .row-head,
+html.theme-dark .details .cards-grid .card .card-title,
+html.theme-dark .details .cards-grid .card .card-header h3,
+html.theme-dark .details .cards-grid .card th {
+  color: #94a3b8 !important;
+  /* rótulos */
+}
+
+/* 4) Ícones / botões dentro dos cards mantêm o estilo */
+html.theme-dark .details .cards-grid .card .icon-btn,
+html.theme-dark .details .cards-grid .card button,
+html.theme-dark .details .cards-grid .card i {
+  color: #e5e7eb !important;
+}
+
+/* 5) Perfil (left) — garante valores visíveis também */
+html.theme-dark .profile-card,
+html.theme-dark .profile-card * {
+  color: #e8eef7 !important;
+}
+
+html.theme-dark .profile-card .label {
+  color: #94a3b8 !important;
+}
+
+
+
+
+/* ============================================================
+   DARK MODE — FORÇA COR DOS DADOS (FINAL)
+   Mantém todo o resto como está
+   ============================================================ */
+
+/* 1) Material bélico */
+html.theme-dark .card.mb .row-sub {
+  color: #e8eef7 !important;
+}
+
+/* 2) Imposto de Renda */
+html.theme-dark .card.ir .row-sub {
+  color: #e8eef7 !important;
+}
+
+/* 3) Documentos */
+html.theme-dark .card.card-documentos .field span {
+  color: #e8eef7 !important;
+}
+
+/* 4) Veículos */
+html.theme-dark .card.veics .veic-grid .field span {
+  color: #e8eef7 !important;
+}
+
+/* 5) Justiça e Disciplina */
+html.theme-dark .card.pjmd .row-sub,
+html.theme-dark .card.pjmd .pjmd-grid .field .row-sub {
+  color: #e8eef7 !important;
+}
+
+/* Segurança extra (caso algum valor esteja fora dos padrões acima) */
+html.theme-dark .details .cards-grid .card td {
+  color: #e8eef7 !important;
+}
+
+/* ============================================================
+   DARK MODE — PROFILE CARD: FORÇA VALORES VISÍVEIS
+   
+   ============================================================ */
+
+/* Valores do perfil (o que fica na coluna do lado do rótulo) */
+html.theme-dark .profile-card .value,
+html.theme-dark .profile-card .pf-col .value,
+html.theme-dark .profile-card .pf-col strong,
+html.theme-dark .profile-card .pf-col b,
+html.theme-dark .profile-card .pf-col .pf-value,
+html.theme-dark .profile-card .profile-fields .value,
+html.theme-dark .profile-card .profile-fields strong,
+html.theme-dark .profile-card .profile-fields b {
+  color: #e8eef7 !important;
+  /* quase branco */
+}
+
+/* Caso os valores estejam em spans sem classe */
+html.theme-dark .profile-card .pf-col span,
+html.theme-dark .profile-card .profile-fields span {
+  color: #e8eef7 !important;
+}
+
+/* Mantém rótulos do perfil do jeito que você gostou (não altera) */
+html.theme-dark .profile-card .label,
+html.theme-dark .profile-card .pf-col .label,
+html.theme-dark .profile-card .profile-fields .label {
+  color: #94a3b8 !important;
+}
+
+
+
+/* ===================== ATS USERS MODAL (THEME) ===================== */
+#atsUsersOverlay.ats-users-overlay {
+  background: rgba(0, 0, 0, .45) !important;
+}
+
+#atsUsersOverlay .ats-users-box {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid rgba(17, 24, 39, .14) !important;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, .35) !important;
+}
+
+/* textos */
+#atsUsersOverlay .ats-users-box label {
+  color: #374151 !important;
+}
+
+#atsUsersOverlay .ats-users-box th {
+  color: #111827 !important;
+  background: #f8fafc !important;
+}
+
+#atsUsersOverlay .ats-users-box td {
+  color: #111827 !important;
+}
+
+/* inputs */
+#atsUsersOverlay .ats-users-box input,
+#atsUsersOverlay .ats-users-box select {
+  background: #f9fafb !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+/* botões */
+#atsUsersOverlay .ats-users-btn {
+  background: #1c2a4d !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+}
+
+#atsUsersOverlay .ats-users-btn:hover {
+  background: #223361 !important;
+}
+
+#atsUsersOverlay .ats-users-btn-primary {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+}
+
+#atsUsersOverlay .ats-users-btn-secondary {
+  background: #223361 !important;
+}
+
+/* ===================== DARK MODE ===================== */
+html.theme-dark #atsUsersOverlay .ats-users-box {
+  background: #0f172a !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+}
+
+html.theme-dark #atsUsersOverlay .ats-users-box label {
+  color: #94a3b8 !important;
+}
+
+html.theme-dark #atsUsersOverlay .ats-users-box th {
+  background: #111c33 !important;
+  color: #e5e7eb !important;
+}
+
+html.theme-dark #atsUsersOverlay .ats-users-box td {
+  color: #e8eef7 !important;
+}
+
+html.theme-dark #atsUsersOverlay .ats-users-box input,
+html.theme-dark #atsUsersOverlay .ats-users-box select {
+  background: #0b1220 !important;
+  color: #e8eef7 !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+}
+
+
+/* ============================================================
+   REPORT MODAL (#reportModal) — tema claro/escuro + contraste
+  
+   ============================================================ */
+
+/* Base do modal */
+#reportModal .modal-content {
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+
+/* header */
+#reportModal .modal-title {
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+
+#reportModal .modal-close {
+  border-radius: 10px;
+}
+
+/* grid dos cards (grupos) */
+#reportModal [data-report-fields] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 16px;
+  align-items: flex-start;
+}
+
+#reportModal .report-group,
+#reportModal [data-report-fields]>div {
+  border-radius: 12px !important;
+}
+
+/* checkbox row */
+#reportModal .report-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+#reportModal .report-field input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #2563eb;
+  /* azul tema */
+}
+
+/* rodapé/botões */
+#reportModal [data-report-confirm],
+#reportModal [data-report-cancel] {
+  border-radius: 9999px;
+  font-weight: 800;
+}
+
+/* ===================== LIGHT ===================== */
+#reportModal .modal-content {
+  background: #ffffff !important;
+  border: 1px solid rgba(17, 24, 39, .12) !important;
+  color: #111827 !important;
+}
+
+#reportModal .modal-title {
+  color: #0f172a !important;
+}
+
+#reportModal .modal-close {
+  background: #ffffff !important;
+  border: 1px solid rgba(17, 24, 39, .18) !important;
+  color: #111827 !important;
+}
+
+#reportModal .modal-close:hover {
+  background: #f3f4f6 !important;
+}
+
+#reportModal .report-group-title,
+#reportModal [data-report-fields] .report-group-title {
+  color: #111827 !important;
+}
+
+#reportModal .report-group,
+#reportModal [data-report-fields]>div {
+  background: #f8fafc !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+#reportModal .report-field span {
+  color: #374151 !important;
+}
+
+/* botões */
+#reportModal [data-report-cancel] {
+  background: #1c2a4d !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+}
+
+#reportModal [data-report-cancel]:hover {
+  background: #223361 !important;
+}
+
+#reportModal [data-report-confirm] {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #2563eb !important;
+}
+
+#reportModal [data-report-confirm]:hover {
+  filter: brightness(1.05);
+}
+
+/* ===================== DARK (igual padrão do sistema) ===================== */
+html.theme-dark #reportModal .modal-content {
+  background: #0f172a !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  color: #e5e7eb !important;
+}
+
+html.theme-dark #reportModal .modal-title {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark #reportModal .modal-close {
+  background: #1c2a4d !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  color: #e5e7eb !important;
+}
+
+html.theme-dark #reportModal .modal-close:hover {
+  background: #223361 !important;
+}
+
+html.theme-dark #reportModal .report-group,
+html.theme-dark #reportModal [data-report-fields]>div {
+  background: #111c33 !important;
+  /* card escuro */
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+}
+
+html.theme-dark #reportModal .report-group-title,
+html.theme-dark #reportModal [data-report-fields] .report-group-title {
+  color: #e5e7eb !important;
+}
+
+html.theme-dark #reportModal .report-field span {
+  color: #cbd5e1 !important;
+}
+
+/* checkbox visível no dark */
+html.theme-dark #reportModal .report-field input[type="checkbox"] {
+  accent-color: #60a5fa;
+  /* azul mais “vivo” no dark */
+}
+
+/* botões no dark */
+html.theme-dark #reportModal [data-report-cancel] {
+  background: #1c2a4d !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+}
+
+html.theme-dark #reportModal [data-report-confirm] {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+}
+
+
+/* ============================================================
+   REPORT MODAL — remover fundo claro do rodapé
+   ============================================================ */
+
+/* pega a faixa inferior que envolve os botões */
+#reportModal .modal-content>div:last-child {
+  background: transparent !important;
+  border-top: 1px solid rgba(255, 255, 255, .08) !important;
+  /* separação elegante no dark */
+}
+
+/* garante que nenhum wrapper interno esteja pintando */
+#reportModal .modal-content>div:last-child * {
+  background: transparent !important;
+}
+
+/* ajuste fino no dark */
+html.theme-dark #reportModal .modal-content>div:last-child {
+  background: transparent !important;
+}
+
+
+/* ============================================================
+   INFO HUB MODAL — remover faixa clara do cabeçalho
+   ============================================================ */
+
+/* força remover o background inline do mini-head */
+#info-hub-modal .mini-head {
+  background: transparent !important;
+  color: #e5e7eb !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .08) !important;
+}
+
+/* dark mode */
+html.theme-dark #info-hub-modal .mini-head {
+  background: transparent !important;
+  color: #e5e7eb !important;
+}
+
+/* garante que nenhum filho herde fundo claro */
+#info-hub-modal .mini-head * {
+  background: transparent !important;
+}
+
+
+/* ============================================================
+   DARK MODE — MODAL CADASTRO (listas veic/ir/pjmd) — remove “faixas claras”
+   
+   ============================================================ */
+
+/* As listas “pill” do modal de cadastro (Veículos / IR / PJMD / Armas / Redes) */
+html.theme-dark .modal .veic-list li,
+html.theme-dark .modal .ir-list li,
+html.theme-dark .modal .pjmd-list li,
+html.theme-dark .modal .arma-list li,
+html.theme-dark .modal .social-list li {
+  background: #0f172a !important;
+  /* fundo escuro */
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  color: #e8eef7 !important;
+}
+
+/* Texto interno (quando vem em span/strong/resume) */
+html.theme-dark .modal .veic-list li *,
+html.theme-dark .modal .ir-list li *,
+html.theme-dark .modal .pjmd-list li *,
+html.theme-dark .modal .arma-list li *,
+html.theme-dark .modal .social-list li * {
+  color: #e8eef7 !important;
+}
+
+/* Hover dessas “pills” (bem discreto) — ou se preferir, pode comentar esse bloco */
+html.theme-dark .modal .veic-list li:hover,
+html.theme-dark .modal .ir-list li:hover,
+html.theme-dark .modal .pjmd-list li:hover,
+html.theme-dark .modal .arma-list li:hover,
+html.theme-dark .modal .social-list li:hover {
+  background: #111c33 !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  box-shadow: none !important;
+}
+
+/* Ícones de ação dentro das listas (✏️/🗑️) no dark */
+html.theme-dark .modal .veic-list .icon-btn,
+html.theme-dark .modal .ir-list .icon-btn,
+html.theme-dark .modal .pjmd-list .icon-btn,
+html.theme-dark .modal .arma-list .icon-btn,
+html.theme-dark .modal .social-list .icon-btn {
+  background: #1c2a4d !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  color: #e5e7eb !important;
+}
+
+html.theme-dark .modal .veic-list .icon-btn:hover,
+html.theme-dark .modal .ir-list .icon-btn:hover,
+html.theme-dark .modal .pjmd-list .icon-btn:hover,
+html.theme-dark .modal .arma-list .icon-btn:hover,
+html.theme-dark .modal .social-list .icon-btn:hover {
+  background: #223361 !important;
+}
+
+html.theme-dark .modal .veic-list .icon-btn.danger,
+html.theme-dark .modal .ir-list .icon-btn.danger,
+html.theme-dark .modal .pjmd-list .icon-btn.danger,
+html.theme-dark .modal .arma-list .icon-btn.danger,
+html.theme-dark .modal .social-list .icon-btn.danger {
+  background: rgba(220, 38, 38, .12) !important;
+  border-color: rgba(220, 38, 38, .35) !important;
+  color: #fecaca !important;
+}
+
+
+/* ============================================================
+   DARK MODE — MODAL CADASTRO: photo-field + abas (tabs-nav/modal-tabs)
+   
+   ============================================================ */
+
+/* 1) Painel da foto (lado esquerdo) */
+html.theme-dark .photo-field,
+html.theme-dark .photo-panel,
+html.theme-dark .photo-side,
+html.theme-dark .modal .photo-field {
+  background: #111c33 !important;
+  /* igual aos cards */
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45) !important;
+  color: #e5e7eb !important;
+}
+
+/* qualquer conteúdo dentro */
+html.theme-dark .photo-field * {
+  color: #e5e7eb !important;
+}
+
+/* 2) Barra/branco das abas (wrapper) */
+html.theme-dark .tabs-nav,
+html.theme-dark .modal-tabs,
+html.theme-dark .tabs-nav .tabs,
+html.theme-dark .modal-tabs .tabs {
+  background: transparent !important;
+  /* remove faixa branca */
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Se existir uma “pílula” branca atrás das abas */
+html.theme-dark .tabs-nav::before,
+html.theme-dark .modal-tabs::before {
+  content: none !important;
+}
+
+/* reforça que o container imediato não pinta */
+html.theme-dark .tabs-nav>*,
+html.theme-dark .modal-tabs>* {
+  background: transparent !important;
+}
+
+
+/* ============================================================
+   SCROLLBAR DARK MODE — SIDEBAR (cards laterais)
+   ============================================================ */
+
+/* Firefox */
+html.theme-dark .sidebar,
+html.theme-dark #list {
+  scrollbar-width: thin;
+  scrollbar-color: #2563eb #0b1220;
+  /* thumb / track */
+}
+
+/* Chrome / Edge / Safari */
+html.theme-dark .sidebar::-webkit-scrollbar,
+html.theme-dark #list::-webkit-scrollbar {
+  width: 8px;
+}
+
+html.theme-dark .sidebar::-webkit-scrollbar-track,
+html.theme-dark #list::-webkit-scrollbar-track {
+  background: #0b1220;
+  /* igual fundo */
+}
+
+html.theme-dark .sidebar::-webkit-scrollbar-thumb,
+html.theme-dark #list::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,
+      #1e3a8a,
+      #2563eb);
+  border-radius: 10px;
+  border: 2px solid #0b1220;
+  /* cria efeito flutuante */
+}
+
+html.theme-dark .sidebar::-webkit-scrollbar-thumb:hover,
+html.theme-dark #list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg,
+      #2563eb,
+      #3b82f6);
+}
+
+
+/* ============================================================
+   DARK MODE — Switch "Modo" (theme-toggle-*) PREMIUM
+   ============================================================ */
+
+/* Texto "Modo" */
+html.theme-dark .topbar .theme-toggle-label {
+  color: #e8eef7 !important;
+  font-weight: 700 !important;
+}
+
+/* Ícone (lua/sol) */
+html.theme-dark .topbar .theme-toggle-ico {
+  color: #cbd5e1 !important;
+  opacity: .95;
+}
+
+/* Trilho do switch */
+html.theme-dark .topbar .theme-toggle-track {
+  background: #0f172a !important;
+  /* trilho escuro, mas visível */
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  border-radius: 9999px !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25);
+}
+
+/* Knob (bolinha) */
+html.theme-dark .topbar .theme-toggle-knob {
+  background: #ffffff !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, .25), 0 0 0 1px rgba(0, 0, 0, .25);
+}
+
+/* Estado ligado (quando a track recebe classe/atributo de "on") */
+html.theme-dark .topbar .theme-toggle-track.is-on,
+html.theme-dark .topbar .theme-toggle-track.on,
+html.theme-dark .topbar .theme-toggle-track[data-on="true"],
+html.theme-dark .topbar .theme-toggle-track[aria-checked="true"] {
+  background: #2563eb !important;
+  border-color: rgba(96, 165, 250, .65) !important;
+  box-shadow: 0 0 10px rgba(37, 99, 235, .55);
+  /* glow premium */
+}
+
+/* Também aplica glow no knob quando ligado */
+html.theme-dark .topbar .theme-toggle-track.is-on .theme-toggle-knob,
+html.theme-dark .topbar .theme-toggle-track.on .theme-toggle-knob,
+html.theme-dark .topbar .theme-toggle-track[data-on="true"] .theme-toggle-knob,
+html.theme-dark .topbar .theme-toggle-track[aria-checked="true"] .theme-toggle-knob {
+  box-shadow: 0 2px 12px rgba(255, 255, 255, .35), 0 0 14px rgba(37, 99, 235, .35);
+}
+
+
+/* ============================================================
+   DARK MODE — Separadores de card (card-sep)
+   ============================================================ */
+
+html.theme-dark .card-sep,
+html.theme-dark .card hr,
+html.theme-dark .details hr,
+html.theme-dark .row-sep {
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(148, 163, 184, 0.18),
+      transparent) !important;
+
+  height: 1px !important;
+  border: none !important;
+}
+
+/* caso esteja usando border-bottom em vez de div */
+html.theme-dark .card .row,
+html.theme-dark .card .line {
+  border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+/* ============================================================
+   DARK MODE — Padronizar rótulos (Documentos + Veículos)
+   ============================================================ */
+
+/* Documentos */
+html.theme-dark .card .docs th,
+html.theme-dark .card .docs .label,
+html.theme-dark .card .docs strong {
+  color: #94a3b8 !important;
+}
+
+/* Veículos */
+html.theme-dark .card .veic th,
+html.theme-dark .card .veic .label,
+html.theme-dark .card .veic strong {
+  color: #94a3b8 !important;
+}
+
+
+/* ============================================================
+   DARK MODE — rótulos brancos (Documentos + Veículos) — FIX REAL
+   ============================================================ */
+
+/* DOCUMENTOS: labels dentro do grid */
+html.theme-dark #card-documentos .doc-grid .field>label,
+html.theme-dark #card-documentos .doc-grid .field>label *,
+html.theme-dark #card-documentos .doc-grid .field>label i {
+  color: rgba(203, 213, 225, 0.85) !important;
+  /* azul-cinza suave */
+  font-weight: 600 !important;
+}
+
+/* DOCUMENTOS: valores (span) ficam claros */
+html.theme-dark #card-documentos .doc-grid .field>span,
+html.theme-dark #card-documentos .doc-grid .field>div:not(.muted) {
+  color: #e8eef7 !important;
+}
+
+/* VEÍCULOS: rótulos usam .muted */
+html.theme-dark #card-veiculos .veic-grid .muted,
+html.theme-dark #card-veiculos .veic-grid .muted * {
+  color: rgba(203, 213, 225, 0.85) !important;
+  /* mesmo tom dos demais rótulos */
+  font-weight: 600 !important;
+}
+
+/* VEÍCULOS: valores (div logo abaixo) ficam claros */
+html.theme-dark #card-veiculos .veic-grid .field>div:not(.muted),
+html.theme-dark #card-veiculos .veic-grid .field>span {
+  color: #e8eef7 !important;
+}
+
+
+/* ============================================================
+   DARK MODE — igualar tom dos RÓTULOS (Documentos + Veículos)
+   ============================================================ */
+
+/* Tom “label padrão” (igual Material bélico) */
+html.theme-dark #card-documentos .doc-grid .field>label,
+html.theme-dark #card-veiculos .veic-grid .muted {
+  color: #8fa3bf !important;
+  /* azul-cinza um pouco mais escuro */
+  opacity: .95 !important;
+  /* reduz brilho */
+  font-weight: 600 !important;
+}
+
+/* Ícones dentro do label */
+html.theme-dark #card-documentos .doc-grid .field>label i {
+  color: #8fa3bf !important;
+  opacity: .95 !important;
+}
+
+
+.profile-photo {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-actions {
+  position: absolute;
+  left: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-actions .icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #1f2a44;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-actions .icon-btn.edit {
+  color: #7fb3ff;
+}
+
+.profile-actions .icon-btn.delete {
+  color: #ff6b6b;
+}
+
+.profile-actions .icon-btn:hover {
+  background: #2b3a5f;
+}
+
+/* garante que posicionamento absoluto funcione dentro do card */
+.profile-card {
+  position: relative;
+}
+
+/* botão "Edit" no canto superior direito */
+.profile-edit {
+  position: absolute;
+  top: 14px;
+  /* ajuste fino */
+  right: 16px;
+  /* ajuste fino */
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  font-weight: 600;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.profile-edit:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* garante referência p/ posicionamento absoluto */
+.profile-card {
+  position: relative;
+}
+
+/* lixeira no canto superior esquerdo do card (alinhada ao Edit) */
+#btnDeleteCard.profile-delete {
+  position: absolute;
+  top: 14px;
+  /* ajuste fino */
+  left: 14px;
+  /* ajuste fino */
+
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#btnDeleteCard.profile-delete:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+
+/* garante referência para posição absoluta */
+.profile-card {
+  position: relative;
+}
+
+/* fixa a lupa no canto inferior direito do card */
+.profile-card .fa-magnifying-glass {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 6;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.profile-card .fa-magnifying-glass:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+
+/* garante referência para posicionamento absoluto */
+.profile-card {
+  position: relative;
+}
+
+/* remove o fluxo antigo que empurrava o botão */
+.profile-actions-bottom {
+  position: static;
+}
+
+/* fixa o botão da lupa no canto inferior direito do card */
+#btnPesquisasOpen {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 8;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* container do card */
+.profile-card {
+  position: relative;
+}
+
+/* fixa o wrapper (botão) no canto */
+#btnPesquisasOpen {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 8;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* >>> RESETA o ícone para não "escapar" <<< */
+#btnPesquisasOpen .fa-magnifying-glass {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+
+  display: block;
+  line-height: 1;
+}
+
+/* se você estiver usando svg em vez de <i> */
+#btnPesquisasOpen svg {
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+/* ===== LUPA (btnPesquisasOpen) — visual limpo e círculo perfeito ===== */
+#btnPesquisasOpen {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 8;
+
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* limpa resíduos visuais */
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+
+  cursor: pointer;
+}
+
+/* remove qualquer pseudo-elemento que esteja criando "segunda bolha" */
+#btnPesquisasOpen::before,
+#btnPesquisasOpen::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ícone centralizado e sem transform/margens */
+#btnPesquisasOpen .fa-magnifying-glass,
+#btnPesquisasOpen svg {
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+
+/* hover simples */
+#btnPesquisasOpen:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+
+/* Centraliza o ícone da lupa dentro do círculo */
+#btnPesquisasOpen {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#btnPesquisasOpen .fa-magnifying-glass {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+
+  /* remove “subida/descida” do baseline */
+  vertical-align: middle !important;
+}
+
+/* Edit como texto no canto do card */
+.profile-edit {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  font-weight: 400 !important;
+  /* remove bold */
+  font-size: 14px;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  padding: 0;
+  cursor: pointer;
+}
+
+.profile-edit:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+
+/* botão delete minimalista */
+#btnDeleteCard {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  padding: 0;
+  cursor: pointer;
+
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+}
+
+#btnDeleteCard:hover {
+  color: #ff5b5b;
+}
+
+/* Ajuste fino do botão Edit */
+.profile-edit {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+
+  padding: 0 !important;
+  margin-top: 2px;
+  /* desce ~2mm visualmente */
+
+  font-weight: 400;
+  letter-spacing: 1px;
+  /* deixa a fonte mais espaçada */
+
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+/* remove qualquer efeito estranho herdado */
+.profile-edit::before,
+.profile-edit::after {
+  display: none !important;
+  content: none !important;
+}
+
+.profile-edit {
+  font-size: 13px;
+  letter-spacing: 1.2px;
+}
+
+/* ===== botão EDIT como texto simples ===== */
+.profile-edit {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+
+  padding: 0 !important;
+  margin-top: 2px;
+  /* desce levemente */
+
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 1.4px;
+  /* espaçamento da fonte */
+
+  /* EDIT em maiúsculo */
+
+  color: rgba(255, 255, 255, 0.9);
+
+  border-radius: 0 !important;
+}
+
+/* remove qualquer pseudo-elemento herdado */
+.profile-edit::before,
+.profile-edit::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* hover discreto */
+.profile-edit:hover {
+  color: white;
+}
+
+.profile-edit:hover {
+  opacity: .8;
+}
+
+/* EDIT - modo escuro */
+.profile-edit {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* EDIT - modo claro */
+[data-theme="light"] .profile-edit {
+  color: #1f2937;
+}
+
+/* delete - modo escuro */
+#btnDeleteCard {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* delete - modo claro */
+[data-theme="light"] #btnDeleteCard {
+  color: #374151;
+}
+
+#btnDeleteCard:hover {
+  color: #ef4444;
+}
+
+
+/* ============================================================
+   PROFILE CARD — EDIT + DELETE visíveis em ambos os temas
+   Tema do sistema: html.theme-dark (escuro) / sem classe (claro)
+   ============================================================ */
+
+/* ---- EDIT (texto) ---- */
+.profile-edit {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+
+  padding: 0 !important;
+  margin-top: 2px;
+  /* seu ajuste */
+  font-weight: 400 !important;
+  letter-spacing: 1.4px;
+
+
+  /* modo claro (default) */
+  color: #0f172a !important;
+  /* bem escuro p/ fundo claro */
+}
+
+/* modo escuro */
+html.theme-dark .profile-edit {
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+
+/* ---- DELETE (lixeira) ---- */
+#btnDeleteCard {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+
+  padding: 0 !important;
+
+  /* modo claro (default) */
+  color: #0f172a !important;
+}
+
+/* modo escuro */
+html.theme-dark #btnDeleteCard {
+  color: rgba(255, 255, 255, 0.80) !important;
+}
+
+/* hover (vale pros dois temas) */
+#btnDeleteCard:hover {
+  color: #ef4444 !important;
+}
+
+.profile-edit:hover {
+  opacity: .85;
+}
+
+
+
+/* ============================================================
+   FIX — remover contorno/fundo do EDIT no modo escuro
+   ============================================================ */
+
+html.theme-dark .profile-edit {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+/* ============================================================
+   PENDÊNCIAS (Sininho) — Modal #atsAlertsOverlay no tema dark
+   ============================================================ */
+
+/* overlay já está ok, mas garantimos */
+html.theme-dark #atsAlertsOverlay {
+  background: rgba(0, 0, 0, .45) !important;
+}
+
+/* caixa do modal (primeiro div filho dentro do overlay) */
+html.theme-dark #atsAlertsOverlay>div {
+  background: #0f172a !important;
+  /* slate-900 */
+  color: #e5e7eb !important;
+  /* text */
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, .55) !important;
+}
+
+/* títulos/subtítulos */
+html.theme-dark #atsAlertsOverlay h1,
+html.theme-dark #atsAlertsOverlay h2,
+html.theme-dark #atsAlertsOverlay h3 {
+  color: #e8eef7 !important;
+}
+
+/* textos gerais */
+html.theme-dark #atsAlertsOverlay,
+html.theme-dark #atsAlertsOverlay p,
+html.theme-dark #atsAlertsOverlay small,
+html.theme-dark #atsAlertsOverlay span,
+html.theme-dark #atsAlertsOverlay div {
+  color: inherit;
+}
+
+/* “cards”/linhas dentro da lista (se forem divs com background branco) */
+html.theme-dark #atsAlertsOverlay .row,
+html.theme-dark #atsAlertsOverlay .item,
+html.theme-dark #atsAlertsOverlay .card,
+html.theme-dark #atsAlertsOverlay [style*="background: rgb(255, 255, 255)"],
+html.theme-dark #atsAlertsOverlay [style*="background: #fff"] {
+  background: #0b1220 !important;
+  /* slate-950-ish */
+  border-color: rgba(255, 255, 255, .10) !important;
+  color: #e8eef7 !important;
+}
+
+/* botão Fechar (se estiver com estilo claro) */
+html.theme-dark #atsAlertsOverlay button {
+  background: #1c2a4d !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+}
+
+html.theme-dark #atsAlertsOverlay button:hover {
+  background: #223361 !important;
+}
+
+/* ============================================================
+   MODAL PESQUISAS — Histórico (retângulo claro) no tema dark
+   ============================================================ */
+
+/* caixa do histórico */
+html.theme-dark #pesquisaModal #pesqHistoryWrap {
+  background: #0b1220 !important;
+  /* mesmo padrão dos cards internos */
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  box-shadow: none !important;
+  color: #e8eef7 !important;
+}
+
+/* tabela/lista dentro do histórico (se existir) */
+html.theme-dark #pesquisaModal #pesqHistoryWrap table,
+html.theme-dark #pesquisaModal #pesqHistoryWrap thead,
+html.theme-dark #pesquisaModal #pesqHistoryWrap tbody,
+html.theme-dark #pesquisaModal #pesqHistoryWrap tr,
+html.theme-dark #pesquisaModal #pesqHistoryWrap th,
+html.theme-dark #pesquisaModal #pesqHistoryWrap td {
+  background: transparent !important;
+  color: #e8eef7 !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+}
+
+/* placeholder "Sem registros" e textos claros */
+html.theme-dark #pesquisaModal #pesqHistoryWrap .muted,
+html.theme-dark #pesquisaModal #pesqHistoryWrap small,
+html.theme-dark #pesquisaModal #pesqHistoryWrap .empty {
+  color: rgba(232, 238, 247, .75) !important;
+}
+
+
+/* ============================================================
+   MODAL PESQUISAS — Chips (Sistemas utilizados) + Tags do histórico
+   ============================================================ */
+
+/* 1) Chips de "Sistemas utilizados" (container) */
+html.theme-dark #pesquisaModal #pesqSistemaChips {
+  background: transparent !important;
+}
+
+/* chip individual (no seu HTML é um <span style="..."> dentro do #pesqSistemaChips) */
+html.theme-dark #pesquisaModal #pesqSistemaChips>span {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #e8eef7 !important;
+
+  font-weight: 600 !important;
+}
+
+/* botão "x" dentro do chip (se existir) */
+html.theme-dark #pesquisaModal #pesqSistemaChips>span button,
+html.theme-dark #pesquisaModal #pesqSistemaChips>span .chip-x,
+html.theme-dark #pesquisaModal #pesqSistemaChips>span [data-x] {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(232, 238, 247, 0.85) !important;
+}
+
+/* 2) Histórico: tabela e textos */
+html.theme-dark #pesquisaModal #pesqHistoryWrap {
+  color: #e8eef7 !important;
+}
+
+html.theme-dark #pesquisaModal #pesqHistoryWrap td,
+html.theme-dark #pesquisaModal #pesqHistoryWrap th {
+  color: #e8eef7 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Tags/pílulas dentro do histórico (ex.: span.tag.tag-pessoa) */
+html.theme-dark #pesquisaModal #pesqHistoryWrap .tag,
+html.theme-dark #pesquisaModal #pesqHistoryWrap .pill,
+html.theme-dark #pesquisaModal #pesqHistoryWrap .badge {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #e8eef7 !important;
+}
+
+/* texto "cortado" (span.cut / cut main) — garantir contraste */
+html.theme-dark #pesquisaModal #pesqHistoryWrap .cut,
+html.theme-dark #pesquisaModal #pesqHistoryWrap .cut.main {
+  color: rgba(232, 238, 247, 0.92) !important;
+}
+
+
+/* ===== Modal Detalhes — Veículo: Observações full width ===== */
+#pesqVeicModal .field {
+  width: 100%;
+}
+
+#pesqVeicModal #pesqVeicObs {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block;
+  box-sizing: border-box;
+  min-height: 72px;
+  /* opcional: deixa mais “usável” */
+  resize: vertical;
+  /* opcional */
+}
+
+
+/* ===== Modal VEÍCULO: garantir layout estável ===== */
+#pesqVeicModal .modal-content {
+  max-width: 720px;
+}
+
+#pesqVeicModal .field {
+  width: 100%;
+}
+
+#pesqVeicModal #pesqVeicObs {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+
+/* ===== Dropdown pesquisável (Marca/Modelo) ===== */
+.ats-dd {
+  position: absolute;
+  z-index: 200000;
+  margin-top: 6px;
+  width: min(520px, 100%);
+  max-height: 240px;
+  overflow: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(10, 16, 30, .98);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+  padding: 6px;
+}
+
+html:not(.theme-dark) .ats-dd {
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, .14);
+}
+
+.ats-dd .it {
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.ats-dd .it:hover {
+  background: rgba(255, 255, 255, .08);
+}
+
+html:not(.theme-dark) .ats-dd .it:hover {
+  background: rgba(37, 99, 235, .08);
+}
+
+#pesqVeicModal .field {
+  position: relative;
+}
+
+
+/* =========================
+   PESQUISA - Dropdown Marca/Modelo (profissional)
+   ========================= */
+#pesqVeicModal .field {
+  position: relative;
+}
+
+#pesqMarcaDD.ats-dd,
+#pesqModeloDD.ats-dd {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 100000;
+  /* acima do modal */
+  max-height: 220px;
+  overflow: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(15, 23, 42, .98);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(6px);
+}
+
+#pesqMarcaDD.ats-dd .it,
+#pesqModeloDD.ats-dd .it {
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.2;
+  color: #e8eef7;
+}
+
+#pesqMarcaDD.ats-dd .it:hover,
+#pesqModeloDD.ats-dd .it:hover {
+  background: rgba(255, 255, 255, .08);
+}
+
+/* modo claro */
+html:not(.theme-dark) #pesqMarcaDD.ats-dd,
+html:not(.theme-dark) #pesqModeloDD.ats-dd {
+  background: rgba(255, 255, 255, .98);
+  border-color: rgba(17, 24, 39, .14);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, .18);
+}
+
+html:not(.theme-dark) #pesqMarcaDD.ats-dd .it,
+html:not(.theme-dark) #pesqModeloDD.ats-dd .it {
+  color: #111827;
+}
+
+html:not(.theme-dark) #pesqMarcaDD.ats-dd .it:hover,
+html:not(.theme-dark) #pesqModeloDD.ats-dd .it:hover {
+  background: rgba(2, 6, 23, .06);
+}
+
+
+/* ===== FIX cor dos campos do profile-card ===== */
+.profile-card #detOpmAtual,
+.profile-card #detTransferidoRpt,
+.profile-card #detDataTransferencia {
+  color: #e8eef7 !important;
+  font-weight: 600 !important;
+}
+
+/* ===== FIX cor campos profile-card ===== */
+html.theme-dark aside.profile-card #detOpmAtual,
+html.theme-dark aside.profile-card #detTransferidoRpt,
+html.theme-dark aside.profile-card #detDataTransferencia {
+  color: #e8eef7 !important;
+  font-weight: 600 !important;
+}
+
+/* ===== melhoria visual profile-card ===== */
+
+.profile-card .pf-row {
+  margin-top: 6px;
+  margin-bottom: 6px;
+  gap: 10px;
+}
+
+.profile-card .pf-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.profile-card .pf-col .label {
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+  opacity: 0.7;
+  margin-bottom: 1px;
+}
+
+.profile-card .pf-col .value {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.18;
+  word-break: break-word;
+}
+
+.card.veics .veic-grid .icon-btn[data-action="print-veic"] {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+
+
+/* ===== Profile card — labels iguais aos demais cards ===== */
+.profile-card .pf-col .label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, .48) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.profile-card .pf-col .value {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #fff;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.field-error{
+  color:#ff4d4f;
+  font-size:12px;
+  margin-top:4px;
+  font-weight:600;
+}
+
+
+.input-error{
+  border:2px solid #ff4d4f !important;
+  box-shadow:0 0 0 2px rgba(255,77,79,.15);
+}
+
+
+.item .re {
+  font-size: 18px !important;
+  font-weight: 600;
+}
+
+
+/* ===== FIX FINAL DEFINITIVO — highlight da busca no dark ===== */
+html.theme-dark .search-hit,
+html.theme-dark span.search-hit,
+html.theme-dark div.search-hit,
+html.theme-dark td.search-hit,
+html.theme-dark .value .search-hit,
+html.theme-dark .row-sub .search-hit,
+html.theme-dark .pf-col .search-hit,
+html.theme-dark .field .search-hit,
+html.theme-dark #details .search-hit,
+html.theme-dark .details .search-hit,
+html.theme-dark .details .cards-grid .card .search-hit,
+html.theme-dark .details .cards-grid .card *[class] .search-hit,
+html.theme-dark .profile-card .search-hit,
+html.theme-dark .profile-card *[class] .search-hit {
+  background: #ffd54f !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.45) !important;
+  border-radius: 4px !important;
+  padding: 0 2px !important;
+}
+
+
+.veic-card-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+
+
+.veic-card-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:10px;
+}
+
+.veic-card-footer-left,
+.veic-card-footer-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.veic-card-history-content{
+  width:min(760px, calc(100vw - 32px));
+  max-width:760px;
+  max-height:80vh;
+  overflow:auto;
+}
+
+.veic-card-history-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  max-height:60vh;
+  overflow:auto;
+}
+
+
+.veic-card-hist-item{
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:12px 14px;
+  background:#fff;
+}
+
+.veic-card-hist-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.veic-card-hist-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:110px;
+  height:28px;
+  padding:0 10px;
+  border-radius:999px;
+  background:#e5e7eb;
+  color:#334155;
+  font-size:11px;
+  font-weight:800;
+}
+
+.veic-card-hist-badge.is-active{
+  background:#ffd54f;
+  color:#111827;
+}
+
+.veic-card-hist-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:10px 16px;
+}
+
+.veic-card-hist-grid .muted{
+  display:block;
+  font-size:12px;
+  color:#64748b;
+  margin-bottom:2px;
+  font-weight:700;
+}
+
+.veic-card-hist-grid b{
+  display:block;
+  color:#111827;
+}
+
+.veic-card-hist-empty{
+  opacity:.75;
+  padding:8px 2px;
+}
+
+html.theme-dark .veic-card-hist-item{
+  background:#0f1b33;
+  border-color:rgba(255,255,255,.08);
+}
+
+html.theme-dark .veic-card-hist-grid b{
+  color:#e8eef7;
+}
+
+html.theme-dark .veic-card-hist-grid .muted{
+  color:#94a3b8;
+}
+
+
+.veic-card-bottom-actions{
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid rgba(148,163,184,.18);
+}
+
+html.theme-dark .veic-card-bottom-actions{
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+
+
+.item-icons-bottom{
+  position:absolute;
+  right:10px;
+  bottom:6px;
+  z-index:5;
+}
+
+.item-icons-pack{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+}
